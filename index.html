@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InstaCheck — Ո՞վ քեզ հետ չի հետևում Instagram-ում</title>
+  <title>InstaCheck</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,8 +64,8 @@
   </div>
 
   <header class="border-b border-zinc-800/80 bg-zinc-950/60 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 shrink-0">
         <div class="w-9 h-9 rounded-xl insta-gradient flex items-center justify-center shadow-lg shadow-pink-500/20">
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -75,15 +75,21 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="openUnlockModal()" id="headerUnlockBtn" class="text-xs sm:text-sm font-semibold text-white insta-gradient px-3.5 py-2 rounded-lg shadow-md shadow-pink-600/20 hover:opacity-95 transition">
+        <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-lg p-0.5 text-xs font-semibold">
+          <button onclick="setLanguage('hy')" id="lang-hy" class="lang-btn px-2.5 py-1 rounded-md transition">HY</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1 rounded-md transition">EN</button>
+          <button onclick="setLanguage('ru')" id="lang-ru" class="lang-btn px-2.5 py-1 rounded-md transition">RU</button>
+        </div>
+
+        <button onclick="openUnlockModal()" id="headerUnlockBtn" class="text-xs sm:text-sm font-semibold text-white insta-gradient px-3.5 py-2 rounded-lg shadow-md shadow-pink-600/20 hover:opacity-95 transition whitespace-nowrap">
           Ունեմ կոդ
         </button>
-        <button onclick="toggleGuideModal()" class="text-xs sm:text-sm font-medium text-zinc-300 hover:text-white bg-zinc-800/80 hover:bg-zinc-800 px-3.5 py-2 rounded-lg border border-zinc-700/60 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+
+        <button onclick="toggleGuideModal()" class="text-xs sm:text-sm font-medium text-zinc-300 hover:text-white bg-zinc-800/80 hover:bg-zinc-800 px-3 sm:px-3.5 py-2 rounded-lg border border-zinc-700/60 transition flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4 text-pink-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span class="hidden sm:inline">Ինչպե՞ս ներբեռնել ֆայլը</span>
-          <span class="sm:hidden">Ուղեցույց</span>
+          <span id="guideBtnText" class="hidden sm:inline">Ինչպե՞ս ներբեռնել ֆայլը</span>
         </button>
       </div>
     </div>
@@ -93,12 +99,12 @@
     <div id="heroSection" class="text-center max-w-2xl mx-auto mb-10">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-5">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        100% Անվտանգ • Առանց գաղտնաբառի • Աշխատում է բրաուզերում
+        <span id="heroBadge">100% Անվտանգ • Առանց գաղտնաբառի • Աշխատում է բրաուզերում</span>
       </div>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+      <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
         Տես՝ ովքեր <span class="insta-text-gradient">փոխադարձ չեն</span> հետևում քեզ
       </h1>
-      <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+      <p id="heroSubtitle" class="text-zinc-400 text-sm sm:text-base leading-relaxed">
         Վերբեռնիր Instagram-ից արտահանված <strong>.zip</strong> արխիվը կամ <strong>followers_1.json</strong> և <strong>following.json</strong> ֆայլերը։ Քո տվյալները ոչ մի սերվեր չեն ուղարկվում. ամբողջ ստուգումը կատարվում է հենց քո սարքում։
       </p>
     </div>
@@ -113,15 +119,15 @@
           </svg>
         </div>
 
-        <h3 class="text-lg sm:text-xl font-bold text-white mb-2">
+        <h3 id="dropTitle" class="text-lg sm:text-xl font-bold text-white mb-2">
           Քաշիր և գցիր Instagram-ի ֆայլերը այստեղ
         </h3>
-        <p class="text-zinc-400 text-xs sm:text-sm mb-6">
+        <p id="dropSubtitle" class="text-zinc-400 text-xs sm:text-sm mb-6">
           Աջակցում է <span class="text-zinc-200 font-medium">.zip</span> արխիվ կամ <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>
         </p>
 
         <div class="flex items-center justify-center">
-          <button type="button" onclick="document.getElementById('fileInput').click()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl insta-gradient font-semibold text-sm text-white shadow-lg shadow-pink-600/25 hover:opacity-95 transition">
+          <button type="button" id="selectFilesBtn" onclick="document.getElementById('fileInput').click()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl insta-gradient font-semibold text-sm text-white shadow-lg shadow-pink-600/25 hover:opacity-95 transition">
             Ընտրել ֆայլերը համակարգչից
           </button>
         </div>
@@ -133,32 +139,32 @@
     <div id="resultsSection" class="hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-zinc-800">
         <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-white">Ստուգման արդյունքները</h2>
+          <h2 id="resultsTitle" class="text-xl sm:text-2xl font-bold text-white">Ստուգման արդյունքները</h2>
           <p id="fileSummaryText" class="text-xs sm:text-sm text-zinc-400 mt-0.5"></p>
         </div>
         <button onclick="resetApp()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs sm:text-sm font-medium text-zinc-200 border border-zinc-700 transition flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          Նոր ֆայլ վերբեռնել
+          <span id="resetBtnText">Նոր ֆայլ վերբեռնել</span>
         </button>
       </div>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="glass-card rounded-2xl p-4 sm:p-5">
-          <div class="text-zinc-400 text-xs font-medium mb-1">Հետևորդներ (Followers)</div>
+          <div id="statFollowersLabel" class="text-zinc-400 text-xs font-medium mb-1">Հետևորդներ (Followers)</div>
           <div id="statFollowers" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
         </div>
         <div class="glass-card rounded-2xl p-4 sm:p-5">
-          <div class="text-zinc-400 text-xs font-medium mb-1">Հետևում ես (Following)</div>
+          <div id="statFollowingLabel" class="text-zinc-400 text-xs font-medium mb-1">Հետևում ես (Following)</div>
           <div id="statFollowing" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
         </div>
         <div class="glass-card rounded-2xl p-4 sm:p-5 border-pink-500/30 bg-pink-500/5">
-          <div class="text-pink-400 text-xs font-medium mb-1">Հետ չեն հետևում</div>
+          <div id="statNotFollowingLabel" class="text-pink-400 text-xs font-medium mb-1">Հետ չեն հետևում</div>
           <div id="statNotFollowingBack" class="text-2xl sm:text-3xl font-extrabold text-pink-400">0</div>
         </div>
         <div class="glass-card rounded-2xl p-4 sm:p-5">
-          <div class="text-emerald-400 text-xs font-medium mb-1">Փոխադարձ (Mutual)</div>
+          <div id="statMutualLabel" class="text-zinc-400 text-xs font-medium mb-1">Փոխադարձ (Mutual)</div>
           <div id="statMutual" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0</div>
         </div>
       </div>
@@ -171,11 +177,11 @@
             </svg>
             <span id="lockedBannerTitle">Ամբողջական ցանկը փակված է</span>
           </div>
-          <p class="text-zinc-300 text-xs sm:text-sm mt-1">
+          <p id="lockedBannerDesc" class="text-zinc-300 text-xs sm:text-sm mt-1">
             Անվճար տարբերակում երևում են միայն առաջին 3 օգտանունները։ Բացիր ամբողջ ցուցակը ընդամենը <strong>1,000 ֏</strong>-ով։
           </p>
         </div>
-        <button onclick="openUnlockModal()" class="w-full sm:w-auto shrink-0 px-5 py-3 rounded-xl insta-gradient font-bold text-sm text-white shadow-lg shadow-pink-600/25 hover:opacity-95 transition">
+        <button onclick="openUnlockModal()" id="lockedBannerBtn" class="w-full sm:w-auto shrink-0 px-5 py-3 rounded-xl insta-gradient font-bold text-sm text-white shadow-lg shadow-pink-600/25 hover:opacity-95 transition">
           Բացել ամբողջ ցանկը (1,000 ֏)
         </button>
       </div>
@@ -183,13 +189,13 @@
       <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         <div class="flex flex-wrap gap-2">
           <button onclick="switchTab('notFollowingBack')" id="tab-notFollowingBack" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-pink-600 text-white">
-            Հետ չեն հետևում (<span id="badge-notFollowingBack">0</span>)
+            <span id="tabLabelNotFollowing">Հետ չեն հետևում</span> (<span id="badge-notFollowingBack">0</span>)
           </button>
           <button onclick="switchTab('iDontFollowBack')" id="tab-iDontFollowBack" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-zinc-800/80 text-zinc-300 hover:bg-zinc-800">
-            Դու հետ չես հետևում (<span id="badge-iDontFollowBack">0</span>)
+            <span id="tabLabelIDontFollow">Դու հետ չես հետևում</span> (<span id="badge-iDontFollowBack">0</span>)
           </button>
           <button onclick="switchTab('mutual')" id="tab-mutual" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-zinc-800/80 text-zinc-300 hover:bg-zinc-800">
-            Փոխադարձ (<span id="badge-mutual">0</span>)
+            <span id="tabLabelMutual">Փոխադարձ</span> (<span id="badge-mutual">0</span>)
           </button>
         </div>
 
@@ -201,13 +207,13 @@
             <input type="text" id="searchInput" oninput="renderList()" placeholder="Որոնել username..." class="w-full bg-zinc-900 border border-zinc-700/80 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-pink-500" />
           </div>
 
-          <button onclick="copyCurrentList()" title="Պատճենել ցանկը" class="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 transition">
+          <button onclick="copyCurrentList()" id="copyListBtn" title="Պատճենել ցանկը" class="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
           </button>
 
-          <button onclick="downloadCSV()" title="Ներբեռնել CSV" class="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 transition">
+          <button onclick="downloadCSV()" id="downloadCsvBtn" title="Ներբեռնել CSV" class="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
@@ -221,6 +227,15 @@
       </div>
     </div>
   </main>
+
+  <footer class="border-t border-zinc-800/70 bg-zinc-950/60 py-5 px-4 sm:px-6 mt-8">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400 text-center sm:text-left">
+      <p id="footerTipText">
+        Հուշում. բրաուզերում ավելի հարմար և արագ աշխատելու համար թող Instagram-ը բացված։
+      </p>
+      <span class="text-zinc-500">InstaCheck • @anail.naynomis</span>
+    </div>
+  </footer>
 
   <!-- Payment & Unlock Modal -->
   <div id="unlockModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -237,14 +252,14 @@
         </svg>
       </div>
 
-      <h3 class="text-xl font-bold text-white mb-1">Ամբողջական հասանելիություն</h3>
-      <p class="text-zinc-400 text-xs sm:text-sm mb-5">
+      <h3 id="modalTitle" class="text-xl font-bold text-white mb-1">Ամբողջական հասանելիություն</h3>
+      <p id="modalDesc" class="text-zinc-400 text-xs sm:text-sm mb-5">
         Բացիր բոլոր չհետևողների ամբողջական ցանկը, որոնումը և CSV ներբեռնումը։
       </p>
 
       <div class="space-y-3 bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 mb-5 text-sm">
         <div class="flex items-center justify-between">
-          <span class="text-zinc-400">Արժեքը՝</span>
+          <span id="modalPriceLabel" class="text-zinc-400">Արժեքը՝</span>
           <span class="font-extrabold text-lg text-white">1,000 ֏</span>
         </div>
 
@@ -253,15 +268,15 @@
             <div class="text-xs text-zinc-400">Idram ID</div>
             <div class="font-mono font-bold text-base text-orange-400">184626435</div>
           </div>
-          <button onclick="copyIdram()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 border border-zinc-700 transition">
+          <button onclick="copyIdram()" id="copyIdramBtn" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 border border-zinc-700 transition">
             Պատճենել ID-ն
           </button>
         </div>
 
         <div class="border-t border-zinc-800/80 pt-3 text-xs text-zinc-300 leading-relaxed">
-          Փոխանցումից հետո ուղարկիր չեկը մեր Instagram էջին՝ բացման կոդը ստանալու համար.
+          <span id="modalReceiptText">Փոխանցումից հետո ուղարկիր չեկը մեր Instagram էջին՝ բացման կոդը ստանալու համար.</span>
           <a href="https://www.instagram.com/anail.naynomis/" target="_blank" rel="noopener noreferrer" class="mt-2 w-full py-2.5 px-3 rounded-lg bg-pink-600/15 hover:bg-pink-600/25 border border-pink-500/30 text-pink-300 font-semibold flex items-center justify-center gap-2 transition">
-            <span>Գրել @anail.naynomis-ին</span>
+            <span id="modalDmBtnText">Գրել @anail.naynomis-ին</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
@@ -270,10 +285,10 @@
       </div>
 
       <div>
-        <label class="block text-xs font-medium text-zinc-300 mb-1.5">Մուտքագրեք տրված կոդը</label>
+        <label id="unlockLabel" class="block text-xs font-medium text-zinc-300 mb-1.5">Մուտքագրեք տրված կոդը</label>
         <div class="flex gap-2">
           <input type="text" id="unlockCodeInput" placeholder="Բացման կոդը" class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white uppercase placeholder-zinc-500 focus:outline-none focus:border-pink-500" />
-          <button onclick="verifyUnlockCode()" class="px-5 py-2.5 rounded-xl insta-gradient font-semibold text-sm text-white hover:opacity-95 transition">
+          <button onclick="verifyUnlockCode()" id="unlockSubmitBtn" class="px-5 py-2.5 rounded-xl insta-gradient font-semibold text-sm text-white hover:opacity-95 transition">
             Բացել
           </button>
         </div>
@@ -291,12 +306,12 @@
         </svg>
       </button>
 
-      <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+      <h3 id="guideTitle" class="text-xl font-bold text-white mb-4 flex items-center gap-2">
         <span class="w-7 h-7 rounded-lg insta-gradient flex items-center justify-center text-sm">?</span>
-        Ինչպե՞ս ներբեռնել Instagram-ի տվյալները
+        <span>Ինչպե՞ս ներբեռնել Instagram-ի տվյալները</span>
       </h3>
 
-      <ol class="space-y-3 text-sm text-zinc-300 list-decimal list-inside leading-relaxed">
+      <ol id="guideStepsList" class="space-y-3 text-sm text-zinc-300 list-decimal list-inside leading-relaxed">
         <li>Բացիր Instagram-ը և մտիր <strong>Settings and activity → Accounts Center</strong>։</li>
         <li>Ընտրիր <strong>Your information and permissions → Download your information</strong>։</li>
         <li>Սեղմիր <strong>Download or transfer information</strong> → ընտրիր քո Instagram հաշիվը։</li>
@@ -306,7 +321,7 @@
       </ol>
 
       <div class="mt-6 pt-4 border-t border-zinc-800 flex justify-end">
-        <button onclick="toggleGuideModal()" class="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-semibold text-white transition">
+        <button onclick="toggleGuideModal()" id="guideCloseBtn" class="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-semibold text-white transition">
           Հասկանալի է
         </button>
       </div>
@@ -331,7 +346,198 @@
       'INSTA-1593', 'INSTA-2614', 'INSTA-3725', 'INSTA-4836', 'INSTA-5947'
     ]);
 
+    const TRANSLATIONS = {
+      hy: {
+        pageTitle: 'InstaCheck — Ո՞վ քեզ հետ չի հետևում Instagram-ում',
+        unlockBtn: 'Ունեմ կոդ',
+        unlockedBtn: 'Բացված է ✓',
+        guideBtn: 'Ինչպե՞ս ներբեռնել ֆայլը',
+        heroBadge: '100% Անվտանգ • Առանց գաղտնաբառի • Աշխատում է բրաուզերում',
+        heroTitle: 'Տես՝ ովքեր <span class="insta-text-gradient">փոխադարձ չեն</span> հետևում քեզ',
+        heroSubtitle: 'Վերբեռնիր Instagram-ից արտահանված <strong>.zip</strong> արխիվը կամ <strong>followers_1.json</strong> և <strong>following.json</strong> ֆայլերը։ Քո տվյալները ոչ մի սերվեր չեն ուղարկվում. ամբողջ ստուգումը կատարվում է հենց քո սարքում։',
+        dropTitle: 'Քաշիր և գցիր Instagram-ի ֆայլերը այստեղ',
+        dropSubtitle: 'Աջակցում է <span class="text-zinc-200 font-medium">.zip</span> արխիվ կամ <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>',
+        selectFilesBtn: 'Ընտրել ֆայլերը համակարգչից',
+        processing: 'Ֆայլերը մշակվում են...',
+        missingFilesError: 'Չհաջողվեց գտնել երկու ֆայլերն էլ (<strong>followers_1.json</strong> և <strong>following.json</strong>)։ Համոզվիր, որ ներբեռնել ես <strong>JSON</strong> ֆորմատով։',
+        readError: 'Սխալ առաջացավ ֆայլը կարդալիս։ Ստուգիր, որ ֆայլը վնասված չէ։',
+        resultsTitle: 'Ստուգման արդյունքները',
+        processedSummary: (fCount, fgCount) => `Մշակված է՝ ${fCount} followers ֆայլ և ${fgCount} following ֆայլ`,
+        resetBtn: 'Նոր ֆայլ վերբեռնել',
+        statFollowers: 'Հետևորդներ (Followers)',
+        statFollowing: 'Հետևում ես (Following)',
+        statNotFollowing: 'Հետ չեն հետևում',
+        statMutual: 'Փոխադարձ (Mutual)',
+        lockedBannerTitle: (n) => `Գտնվել է ${n} հաշիվ, որոնք հետ չեն հետևում`,
+        lockedBannerDesc: 'Անվճար տարբերակում երևում են միայն առաջին 3 օգտանունները։ Բացիր ամբողջ ցուցակը ընդամենը <strong>1,000 ֏</strong>-ով։',
+        unlockFullBtn: 'Բացել ամբողջ ցանկը (1,000 ֏)',
+        tabNotFollowing: 'Հետ չեն հետևում',
+        tabIDontFollow: 'Դու հետ չես հետևում',
+        tabMutual: 'Փոխադարձ',
+        searchPlaceholder: 'Որոնել username...',
+        copyTitle: 'Պատճենել ցանկը',
+        csvTitle: 'Ներբեռնել CSV',
+        searchLockedMsg: 'Որոնումը հասանելի է միայն ամբողջական տարբերակը բացելուց հետո։',
+        emptyListMsg: 'Այս բաժնում արդյունքներ չկան։',
+        openProfile: 'Բացել էջը',
+        moreHiddenTitle: (n) => `Եվս ${n} հոգի թաքնված է`,
+        moreHiddenDesc: 'Կատարիր 1,000 ֏ փոխանցում Idram-ով (184626435), ուղարկիր չեկը @anail.naynomis-ին և ստացիր բացման կոդը։',
+        unlockAllCountBtn: (total) => `Բացել բոլոր ${total} հաշիվները — 1,000 ֏`,
+        footerTip: 'Հուշում. բրաուզերում ավելի հարմար և արագ աշխատելու համար թող Instagram-ը բացված։',
+        modalTitle: 'Ամբողջական հասանելիություն',
+        modalDesc: 'Բացիր բոլոր չհետևողների ամբողջական ցանկը, որոնումը և CSV ներբեռնումը։',
+        modalPriceLabel: 'Արժեքը՝',
+        copyIdramBtn: 'Պատճենել ID-ն',
+        copiedIdramToast: 'Idram ID-ն (184626435) պատճենվեց',
+        modalReceiptText: 'Փոխանցումից հետո ուղարկիր չեկը մեր Instagram էջին՝ բացման կոդը ստանալու համար.',
+        modalDmBtnText: 'Գրել @anail.naynomis-ին',
+        unlockLabel: 'Մուտքագրեք տրված կոդը',
+        unlockPlaceholder: 'Բացման կոդը',
+        unlockSubmitBtn: 'Բացել',
+        codeErrorMsg: 'Սխալ կոդ է։ Ստուգիր կոդը կամ գրիր @anail.naynomis-ին։',
+        unlockedToast: 'Ամբողջական ցանկը բացված է',
+        copiedListToast: (n) => `Պատճենվեց ${n} օգտանուն`,
+        guideTitle: 'Ինչպե՞ս ներբեռնել Instagram-ի տվյալները',
+        guideSteps: [
+          'Բացիր Instagram-ը և մտիր <strong>Settings and activity → Accounts Center</strong>։',
+          'Ընտրիր <strong>Your information and permissions → Download your information</strong>։',
+          'Սեղմիր <strong>Download or transfer information</strong> → ընտրիր քո Instagram հաշիվը։',
+          'Ընտրիր <strong>Some of your information</strong> և նշիր միայն <strong>Followers and following</strong>։',
+          'Սեղմիր <strong>Download to device</strong>, իսկ <strong>Format</strong> դաշտում անպայման ընտրիր <span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 font-semibold">JSON</span> (ոչ թե HTML)։',
+          'Երբ ֆայլը պատրաստ լինի, ներբեռնիր <strong>.zip</strong> արխիվը և գցիր այս կայքի մեջ։'
+        ],
+        guideCloseBtn: 'Հասկանալի է',
+        dateLocale: 'hy-AM'
+      },
+      en: {
+        pageTitle: 'InstaCheck — Who Doesn’t Follow You Back on Instagram',
+        unlockBtn: 'Have a code',
+        unlockedBtn: 'Unlocked ✓',
+        guideBtn: 'How to download data',
+        heroBadge: '100% Private • No password • Runs in your browser',
+        heroTitle: 'See who <span class="insta-text-gradient">doesn’t follow</span> you back',
+        heroSubtitle: 'Upload your exported Instagram <strong>.zip</strong> archive or <strong>followers_1.json</strong> and <strong>following.json</strong> files. Nothing is sent to any server — all checks run locally in your browser.',
+        dropTitle: 'Drag and drop your Instagram files here',
+        dropSubtitle: 'Supports <span class="text-zinc-200 font-medium">.zip</span> archive or <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>',
+        selectFilesBtn: 'Choose files from device',
+        processing: 'Processing files...',
+        missingFilesError: 'Could not find both files (<strong>followers_1.json</strong> and <strong>following.json</strong>). Make sure you exported in <strong>JSON</strong> format.',
+        readError: 'An error occurred while reading the file. Check that the file is not corrupted.',
+        resultsTitle: 'Check results',
+        processedSummary: (fCount, fgCount) => `Processed: ${fCount} followers file(s) and ${fgCount} following file(s)`,
+        resetBtn: 'Upload new file',
+        statFollowers: 'Followers',
+        statFollowing: 'Following',
+        statNotFollowing: 'Not following back',
+        statMutual: 'Mutual',
+        lockedBannerTitle: (n) => `Found ${n} accounts not following you back`,
+        lockedBannerDesc: 'The free preview shows the first 3 usernames. Unlock the full list for <strong>1,000 ֏</strong>.',
+        unlockFullBtn: 'Unlock full list (1,000 ֏)',
+        tabNotFollowing: 'Not following back',
+        tabIDontFollow: 'You don’t follow back',
+        tabMutual: 'Mutual',
+        searchPlaceholder: 'Search username...',
+        copyTitle: 'Copy list',
+        csvTitle: 'Download CSV',
+        searchLockedMsg: 'Search is available after unlocking the full list.',
+        emptyListMsg: 'No results in this tab.',
+        openProfile: 'Open profile',
+        moreHiddenTitle: (n) => `${n} more accounts are hidden`,
+        moreHiddenDesc: 'Send 1,000 ֏ via Idram (184626435), send the receipt to @anail.naynomis, and get your unlock code.',
+        unlockAllCountBtn: (total) => `Unlock all ${total} accounts — 1,000 ֏`,
+        footerTip: 'Tip: keep Instagram open for smoother and faster browsing in your browser.',
+        modalTitle: 'Full access',
+        modalDesc: 'Unlock the complete non-followers list, search, and CSV export.',
+        modalPriceLabel: 'Price:',
+        copyIdramBtn: 'Copy ID',
+        copiedIdramToast: 'Idram ID (184626435) copied',
+        modalReceiptText: 'After transferring, send the receipt to our Instagram page to get your code:',
+        modalDmBtnText: 'Message @anail.naynomis',
+        unlockLabel: 'Enter the code provided',
+        unlockPlaceholder: 'Unlock code',
+        unlockSubmitBtn: 'Unlock',
+        codeErrorMsg: 'Invalid code. Check your code or message @anail.naynomis.',
+        unlockedToast: 'Full list unlocked',
+        copiedListToast: (n) => `Copied ${n} usernames`,
+        guideTitle: 'How to download your Instagram data',
+        guideSteps: [
+          'Open Instagram and go to <strong>Settings and activity → Accounts Center</strong>.',
+          'Select <strong>Your information and permissions → Download your information</strong>.',
+          'Tap <strong>Download or transfer information</strong> → choose your Instagram account.',
+          'Choose <strong>Some of your information</strong> and select only <strong>Followers and following</strong>.',
+          'Tap <strong>Download to device</strong> and set <strong>Format</strong> to <span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 font-semibold">JSON</span> (not HTML).',
+          'Once ready, download the <strong>.zip</strong> archive and drop it here.'
+        ],
+        guideCloseBtn: 'Got it',
+        dateLocale: 'en-US'
+      },
+      ru: {
+        pageTitle: 'InstaCheck — Кто не подписан на вас в ответ в Instagram',
+        unlockBtn: 'Есть код',
+        unlockedBtn: 'Открыто ✓',
+        guideBtn: 'Как скачать данные',
+        heroBadge: '100% Безопасно • Без пароля • Работает в браузере',
+        heroTitle: 'Узнай, кто <span class="insta-text-gradient">не отвечает</span> взаимностью',
+        heroSubtitle: 'Загрузите архив <strong>.zip</strong> из Instagram или файлы <strong>followers_1.json</strong> и <strong>following.json</strong>. Данные никуда не отправляются — всё проверяется прямо в вашем браузере.',
+        dropTitle: 'Перетащите файлы Instagram сюда',
+        dropSubtitle: 'Поддерживается архив <span class="text-zinc-200 font-medium">.zip</span> или файлы <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>',
+        selectFilesBtn: 'Выбрать файлы на устройстве',
+        processing: 'Обработка файлов...',
+        missingFilesError: 'Не удалось найти оба файла (<strong>followers_1.json</strong> и <strong>following.json</strong>). Убедитесь, что вы выбрали формат <strong>JSON</strong>.',
+        readError: 'Ошибка при чтении файла. Проверьте, что файл не повреждён.',
+        resultsTitle: 'Результаты проверки',
+        processedSummary: (fCount, fgCount) => `Обработано: ${fCount} файл(ов) followers и ${fgCount} файл(ов) following`,
+        resetBtn: 'Загрузить новый файл',
+        statFollowers: 'Подписчики (Followers)',
+        statFollowing: 'Подписки (Following)',
+        statNotFollowing: 'Не взаимные',
+        statMutual: 'Взаимные (Mutual)',
+        lockedBannerTitle: (n) => `Найдено ${n} аккаунтов без взаимной подписки`,
+        lockedBannerDesc: 'В бесплатном предпросмотре видны первые 3 аккаунта. Откройте весь список всего за <strong>1,000 ֏</strong>.',
+        unlockFullBtn: 'Открыть весь список (1,000 ֏)',
+        tabNotFollowing: 'Не взаимные',
+        tabIDontFollow: 'Вы не подписаны',
+        tabMutual: 'Взаимные',
+        searchPlaceholder: 'Поиск по username...',
+        copyTitle: 'Скопировать список',
+        csvTitle: 'Скачать CSV',
+        searchLockedMsg: 'Поиск доступен после открытия полного списка.',
+        emptyListMsg: 'В этой вкладке пока нет записей.',
+        openProfile: 'Открыть профиль',
+        moreHiddenTitle: (n) => `Ещё ${n} аккаунтов скрыто`,
+        moreHiddenDesc: 'Переведите 1,000 ֏ на Idram (184626435), отправьте чек @anail.naynomis и получите код доступа.',
+        unlockAllCountBtn: (total) => `Открыть все ${total} аккаунтов — 1,000 ֏`,
+        footerTip: 'Подсказка: для более удобной и быстрой работы в браузере держите Instagram открытым.',
+        modalTitle: 'Полный доступ',
+        modalDesc: 'Откройте полный список не взаимных подписок, поиск и выгрузку в CSV.',
+        modalPriceLabel: 'Стоимость:',
+        copyIdramBtn: 'Копировать ID',
+        copiedIdramToast: 'Idram ID (184626435) скопирован',
+        modalReceiptText: 'После перевода отправьте чек в наш Instagram, чтобы получить код:',
+        modalDmBtnText: 'Написать @anail.naynomis',
+        unlockLabel: 'Введите выданный код',
+        unlockPlaceholder: 'Код доступа',
+        unlockSubmitBtn: 'Открыть',
+        codeErrorMsg: 'Неверный код. Проверьте код или напишите @anail.naynomis.',
+        unlockedToast: 'Полный список открыт',
+        copiedListToast: (n) => `Скопировано ${n} аккаунтов`,
+        guideTitle: 'Как скачать данные из Instagram',
+        guideSteps: [
+          'Откройте Instagram и перейдите в <strong>Settings and activity → Accounts Center</strong>.',
+          'Выберите <strong>Your information and permissions → Download your information</strong>.',
+          'Нажмите <strong>Download or transfer information</strong> → выберите ваш аккаунт Instagram.',
+          'Выберите <strong>Some of your information</strong> и отметьте только <strong>Followers and following</strong>.',
+          'Нажмите <strong>Download to device</strong> и в поле <strong>Format</strong> обязательно выберите <span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 font-semibold">JSON</span> (не HTML).',
+          'Когда архив будет готов, скачайте <strong>.zip</strong> и перетащите его сюда.'
+        ],
+        guideCloseBtn: 'Понятно',
+        dateLocale: 'ru-RU'
+      }
+    };
+
+    let currentLang = localStorage.getItem('instacheck_lang') || 'hy';
     let isUnlocked = localStorage.getItem('instacheck_unlocked') === 'true';
+    let lastCounts = null;
 
     let analysisData = {
       followers: [],
@@ -345,9 +551,86 @@
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
 
-    if (isUnlocked) {
-      updateUnlockedUI();
+    function t(key) {
+      return TRANSLATIONS[currentLang][key] ?? TRANSLATIONS.hy[key];
     }
+
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      currentLang = lang;
+      localStorage.setItem('instacheck_lang', lang);
+      document.documentElement.lang = lang;
+      document.title = t('pageTitle');
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.className = 'lang-btn px-2.5 py-1 rounded-md transition text-zinc-400 hover:text-white';
+      });
+      const activeLangBtn = document.getElementById(`lang-${lang}`);
+      if (activeLangBtn) {
+        activeLangBtn.className = 'lang-btn px-2.5 py-1 rounded-md transition bg-pink-600 text-white';
+      }
+
+      document.getElementById('guideBtnText').textContent = t('guideBtn');
+      document.getElementById('heroBadge').textContent = t('heroBadge');
+      document.getElementById('heroTitle').innerHTML = t('heroTitle');
+      document.getElementById('heroSubtitle').innerHTML = t('heroSubtitle');
+      document.getElementById('dropTitle').textContent = t('dropTitle');
+      document.getElementById('dropSubtitle').innerHTML = t('dropSubtitle');
+      document.getElementById('selectFilesBtn').textContent = t('selectFilesBtn');
+
+      document.getElementById('resultsTitle').textContent = t('resultsTitle');
+      document.getElementById('resetBtnText').textContent = t('resetBtn');
+      document.getElementById('statFollowersLabel').textContent = t('statFollowers');
+      document.getElementById('statFollowingLabel').textContent = t('statFollowing');
+      document.getElementById('statNotFollowingLabel').textContent = t('statNotFollowing');
+      document.getElementById('statMutualLabel').textContent = t('statMutual');
+
+      document.getElementById('lockedBannerDesc').innerHTML = t('lockedBannerDesc');
+      document.getElementById('lockedBannerBtn').textContent = t('unlockFullBtn');
+
+      document.getElementById('tabLabelNotFollowing').textContent = t('tabNotFollowing');
+      document.getElementById('tabLabelIDontFollow').textContent = t('tabIDontFollow');
+      document.getElementById('tabLabelMutual').textContent = t('tabMutual');
+
+      document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+      document.getElementById('copyListBtn').title = t('copyTitle');
+      document.getElementById('downloadCsvBtn').title = t('csvTitle');
+
+      document.getElementById('footerTipText').textContent = t('footerTip');
+
+      document.getElementById('modalTitle').textContent = t('modalTitle');
+      document.getElementById('modalDesc').textContent = t('modalDesc');
+      document.getElementById('modalPriceLabel').textContent = t('modalPriceLabel');
+      document.getElementById('copyIdramBtn').textContent = t('copyIdramBtn');
+      document.getElementById('modalReceiptText').textContent = t('modalReceiptText');
+      document.getElementById('modalDmBtnText').textContent = t('modalDmBtnText');
+      document.getElementById('unlockLabel').textContent = t('unlockLabel');
+      document.getElementById('unlockCodeInput').placeholder = t('unlockPlaceholder');
+      document.getElementById('unlockSubmitBtn').textContent = t('unlockSubmitBtn');
+      document.getElementById('codeErrorMsg').textContent = t('codeErrorMsg');
+
+      document.getElementById('guideTitle').innerHTML = `
+        <span class="w-7 h-7 rounded-lg insta-gradient flex items-center justify-center text-sm">?</span>
+        <span>${t('guideTitle')}</span>
+      `;
+      document.getElementById('guideStepsList').innerHTML = t('guideSteps')
+        .map(step => `<li>${step}</li>`)
+        .join('');
+      document.getElementById('guideCloseBtn').textContent = t('guideCloseBtn');
+
+      updateUnlockedUI();
+
+      if (lastCounts) {
+        document.getElementById('fileSummaryText').textContent = t('processedSummary')(lastCounts.followerFiles, lastCounts.followingFiles);
+        document.getElementById('lockedBannerTitle').textContent = t('lockedBannerTitle')(analysisData.notFollowingBack.length);
+      }
+
+      if (!document.getElementById('resultsSection').classList.contains('hidden')) {
+        renderList();
+      }
+    }
+
+    setLanguage(currentLang);
 
     ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
       dropZone.addEventListener(eventName, e => {
@@ -394,7 +677,7 @@
 
     function copyIdram() {
       navigator.clipboard.writeText('184626435').then(() => {
-        showToast('Idram ID-ն (184626435) պատճենվեց');
+        showToast(t('copiedIdramToast'));
       });
     }
 
@@ -415,7 +698,7 @@
         closeUnlockModal();
         updateUnlockedUI();
         renderList();
-        showToast('Ամբողջական ցանկը բացված է');
+        showToast(t('unlockedToast'));
       } else {
         document.getElementById('codeErrorMsg').classList.remove('hidden');
       }
@@ -423,12 +706,24 @@
 
     function updateUnlockedUI() {
       const banner = document.getElementById('lockedBanner');
-      if (banner) banner.classList.add('hidden');
       const headerBtn = document.getElementById('headerUnlockBtn');
-      if (headerBtn) {
-        headerBtn.textContent = 'Բացված է ✓';
-        headerBtn.className = 'text-xs sm:text-sm font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-2 rounded-lg cursor-default';
-        headerBtn.onclick = null;
+
+      if (isUnlocked) {
+        if (banner) banner.classList.add('hidden');
+        if (headerBtn) {
+          headerBtn.textContent = t('unlockedBtn');
+          headerBtn.className = 'text-xs sm:text-sm font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-2 rounded-lg cursor-default whitespace-nowrap';
+          headerBtn.onclick = null;
+        }
+      } else {
+        if (headerBtn) {
+          headerBtn.textContent = t('unlockBtn');
+          headerBtn.className = 'text-xs sm:text-sm font-semibold text-white insta-gradient px-3.5 py-2 rounded-lg shadow-md shadow-pink-600/20 hover:opacity-95 transition whitespace-nowrap';
+          headerBtn.onclick = openUnlockModal;
+        }
+        if (lastCounts && analysisData.notFollowingBack.length > FREE_PREVIEW_LIMIT && banner) {
+          banner.classList.remove('hidden');
+        }
       }
     }
 
@@ -475,7 +770,7 @@
     }
 
     async function handleFiles(files) {
-      showStatus('Ֆայլերը մշակվում են...');
+      showStatus(t('processing'));
       let followerJsons = [];
       let followingJsons = [];
 
@@ -517,10 +812,7 @@
         }
 
         if (followerJsons.length === 0 || followingJsons.length === 0) {
-          showStatus(
-            'Չհաջողվեց գտնել երկու ֆայլերն էլ (<strong>followers_1.json</strong> և <strong>following.json</strong>)։ Համոզվիր, որ ներբեռնել ես <strong>JSON</strong> ֆորմատով։',
-            true
-          );
+          showStatus(t('missingFilesError'), true);
           return;
         }
 
@@ -534,14 +826,14 @@
           extractUsernames(j).forEach((val, key) => followingMap.set(key, val));
         });
 
-        computeResults(followersMap, followingMap, `${followerJsons.length} followers ֆայլ և ${followingJsons.length} following ֆայլ`);
+        computeResults(followersMap, followingMap, followerJsons.length, followingJsons.length);
       } catch (err) {
         console.error(err);
-        showStatus('Սխալ առաջացավ ֆայլը կարդալիս։ Ստուգիր, որ ֆայլը վնասված չէ։', true);
+        showStatus(t('readError'), true);
       }
     }
 
-    function computeResults(followersMap, followingMap, sourceLabel) {
+    function computeResults(followersMap, followingMap, followerFilesCount, followingFilesCount) {
       const notFollowingBack = [];
       const iDontFollowBack = [];
       const mutual = [];
@@ -573,6 +865,11 @@
         mutual
       };
 
+      lastCounts = {
+        followerFiles: followerFilesCount,
+        followingFiles: followingFilesCount
+      };
+
       document.getElementById('statFollowers').textContent = followersMap.size.toLocaleString();
       document.getElementById('statFollowing').textContent = followingMap.size.toLocaleString();
       document.getElementById('statNotFollowingBack').textContent = notFollowingBack.length.toLocaleString();
@@ -582,8 +879,8 @@
       document.getElementById('badge-iDontFollowBack').textContent = iDontFollowBack.length;
       document.getElementById('badge-mutual').textContent = mutual.length;
 
-      document.getElementById('lockedBannerTitle').textContent = `Գտնվել է ${notFollowingBack.length} հաշիվ, որոնք հետ չեն հետևում`;
-      document.getElementById('fileSummaryText').textContent = `Մշակված է՝ ${sourceLabel}`;
+      document.getElementById('lockedBannerTitle').textContent = t('lockedBannerTitle')(notFollowingBack.length);
+      document.getElementById('fileSummaryText').textContent = t('processedSummary')(followerFilesCount, followingFilesCount);
 
       document.getElementById('heroSection').classList.add('hidden');
       document.getElementById('uploadSection').classList.add('hidden');
@@ -611,7 +908,7 @@
     function formatDate(ts) {
       if (!ts) return '';
       const d = new Date(ts * 1000);
-      return d.toLocaleDateString('hy-AM', { year: 'numeric', month: 'short', day: 'numeric' });
+      return d.toLocaleDateString(t('dateLocale'), { year: 'numeric', month: 'short', day: 'numeric' });
     }
 
     function renderList() {
@@ -622,9 +919,9 @@
       if (!isUnlocked && query.length > 0) {
         container.innerHTML = `
           <div class="p-10 text-center space-y-3">
-            <p class="text-zinc-300 text-sm">Որոնումը հասանելի է միայն ամբողջական տարբերակը բացելուց հետո։</p>
+            <p class="text-zinc-300 text-sm">${t('searchLockedMsg')}</p>
             <button onclick="openUnlockModal()" class="px-5 py-2.5 rounded-xl insta-gradient font-semibold text-xs sm:text-sm text-white">
-              Բացել ամբողջ ցանկը (1,000 ֏)
+              ${t('unlockFullBtn')}
             </button>
           </div>
         `;
@@ -638,7 +935,7 @@
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="p-12 text-center text-zinc-400 text-sm">
-            Այս բաժնում արդյունքներ չկան։
+            ${t('emptyListMsg')}
           </div>
         `;
         return;
@@ -667,7 +964,7 @@
             </div>
 
             <a href="${isBlurred ? '#' : user.href}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-pink-600 text-zinc-200 hover:text-white text-xs font-medium border border-zinc-700 hover:border-pink-500 transition flex items-center gap-1.5">
-              Բացել էջը
+              ${t('openProfile')}
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
@@ -681,13 +978,13 @@
         html += `
           <div class="p-8 text-center bg-gradient-to-t from-zinc-950 via-zinc-900/95 to-transparent border-t border-zinc-800">
             <p class="text-white font-bold text-base sm:text-lg mb-1">
-              Եվս ${remainingCount} հոգի թաքնված է
+              ${t('moreHiddenTitle')(remainingCount)}
             </p>
             <p class="text-zinc-400 text-xs sm:text-sm mb-4">
-              Կատարիր 1,000 ֏ փոխանցում Idram-ով (184626435), ուղարկիր չեկը @anail.naynomis-ին և ստացիր բացման կոդը։
+              ${t('moreHiddenDesc')}
             </p>
             <button onclick="openUnlockModal()" class="px-6 py-3 rounded-xl insta-gradient font-bold text-sm text-white shadow-lg shadow-pink-600/25 hover:opacity-95 transition">
-              Բացել բոլոր ${filtered.length} հաշիվները — 1,000 ֏
+              ${t('unlockAllCountBtn')(filtered.length)}
             </button>
           </div>
         `;
@@ -705,7 +1002,7 @@
       if (!list.length) return;
       const text = list.map(u => `@${u.username}`).join('\n');
       navigator.clipboard.writeText(text).then(() => {
-        showToast(`Պատճենվեց ${list.length} օգտանուն`);
+        showToast(t('copiedListToast')(list.length));
       });
     }
 
@@ -732,6 +1029,7 @@
 
     function resetApp() {
       fileInput.value = '';
+      lastCounts = null;
       document.getElementById('statusBox').classList.add('hidden');
       document.getElementById('resultsSection').classList.add('hidden');
       document.getElementById('heroSection').classList.remove('hidden');
