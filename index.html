@@ -95,13 +95,13 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <div id="heroSection" class="text-center max-w-2xl mx-auto mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-5">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-12">
+    <div id="heroSection" class="text-center max-w-2xl mx-auto mb-7 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-4 sm:mb-5">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span id="heroBadge">100% Անվտանգ • Առանց գաղտնաբառի • Աշխատում է բրաուզերում</span>
       </div>
-      <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+      <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-3 sm:mb-4">
         Տես՝ ովքեր <span class="insta-text-gradient">փոխադարձ չեն</span> հետևում քեզ
       </h1>
       <p id="heroSubtitle" class="text-zinc-400 text-sm sm:text-base leading-relaxed">
@@ -110,25 +110,28 @@
     </div>
 
     <div id="uploadSection" class="max-w-2xl mx-auto">
-      <div id="dropZone" class="glass-card rounded-2xl p-8 sm:p-12 border-2 border-dashed border-zinc-700/80 hover:border-pink-500/60 transition-all cursor-pointer text-center group relative">
-        <input type="file" id="fileInput" class="hidden" accept=".zip,.json" multiple />
+      <div id="dropZone" onclick="triggerFilePicker()" class="glass-card rounded-2xl p-6 sm:p-12 border-2 border-dashed border-pink-500/40 sm:border-zinc-700/80 hover:border-pink-500/60 transition-all cursor-pointer text-center group relative">
+        <input type="file" id="fileInput" class="hidden" accept=".zip,.json,application/zip,application/json" multiple />
         
-        <div class="w-16 h-16 rounded-2xl bg-zinc-800/90 group-hover:scale-105 transition-transform mx-auto flex items-center justify-center mb-5 border border-zinc-700">
-          <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-zinc-800/90 group-hover:scale-105 transition-transform mx-auto flex items-center justify-center mb-4 sm:mb-5 border border-zinc-700">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 text-pink-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
           </svg>
         </div>
 
         <h3 id="dropTitle" class="text-lg sm:text-xl font-bold text-white mb-2">
-          Քաշիր և գցիր Instagram-ի ֆայլերը այստեղ
+          Ընտրիր կամ գցիր Instagram-ի ֆայլը
         </h3>
-        <p id="dropSubtitle" class="text-zinc-400 text-xs sm:text-sm mb-6">
-          Աջակցում է <span class="text-zinc-200 font-medium">.zip</span> արխիվ կամ <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>
+        <p id="dropSubtitle" class="text-zinc-400 text-xs sm:text-sm mb-5 sm:mb-6 leading-relaxed">
+          Հպիր կոճակին և ընտրիր <span class="text-zinc-200 font-medium">.zip</span> ֆայլը կամ <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>
         </p>
 
-        <div class="flex items-center justify-center">
-          <button type="button" id="selectFilesBtn" onclick="document.getElementById('fileInput').click()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl insta-gradient font-semibold text-sm text-white shadow-lg shadow-pink-600/25 hover:opacity-95 transition">
-            Ընտրել ֆայլերը համակարգչից
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+          <button type="button" id="selectFilesBtn" onclick="event.stopPropagation(); triggerFilePicker();" class="w-full sm:w-auto px-7 py-3.5 rounded-xl insta-gradient font-bold text-sm text-white shadow-lg shadow-pink-600/25 hover:opacity-95 transition">
+            Ընտրել ֆայլը հեռախոսից / համակարգչից
+          </button>
+          <button type="button" id="mobileGuideBtn" onclick="event.stopPropagation(); toggleGuideModal();" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-800 border border-zinc-700 font-semibold text-xs sm:text-sm text-zinc-200 transition">
+            Որտե՞ղ գտնել ֆայլը
           </button>
         </div>
       </div>
@@ -299,7 +302,7 @@
 
   <!-- Guide Modal -->
   <div id="guideModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <button onclick="toggleGuideModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-white">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -355,9 +358,10 @@
         heroBadge: '100% Անվտանգ • Առանց գաղտնաբառի • Աշխատում է բրաուզերում',
         heroTitle: 'Տես՝ ովքեր <span class="insta-text-gradient">փոխադարձ չեն</span> հետևում քեզ',
         heroSubtitle: 'Վերբեռնիր Instagram-ից արտահանված <strong>.zip</strong> արխիվը կամ <strong>followers_1.json</strong> և <strong>following.json</strong> ֆայլերը։ Քո տվյալները ոչ մի սերվեր չեն ուղարկվում. ամբողջ ստուգումը կատարվում է հենց քո սարքում։',
-        dropTitle: 'Քաշիր և գցիր Instagram-ի ֆայլերը այստեղ',
-        dropSubtitle: 'Աջակցում է <span class="text-zinc-200 font-medium">.zip</span> արխիվ կամ <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>',
-        selectFilesBtn: 'Ընտրել ֆայլերը համակարգչից',
+        dropTitle: 'Ընտրիր կամ գցիր Instagram-ի ֆայլը',
+        dropSubtitle: 'Հպիր կոճակին և ընտրիր <span class="text-zinc-200 font-medium">.zip</span> ֆայլը կամ <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>',
+        selectFilesBtn: 'Ընտրել ֆայլը սարքից',
+        mobileGuideBtn: 'Որտե՞ղ գտնել ֆայլը',
         processing: 'Ֆայլերը մշակվում են...',
         missingFilesError: 'Չհաջողվեց գտնել երկու ֆայլերն էլ (<strong>followers_1.json</strong> և <strong>following.json</strong>)։ Համոզվիր, որ ներբեռնել ես <strong>JSON</strong> ֆորմատով։',
         readError: 'Սխալ առաջացավ ֆայլը կարդալիս։ Ստուգիր, որ ֆայլը վնասված չէ։',
@@ -404,7 +408,7 @@
           'Սեղմիր <strong>Download or transfer information</strong> → ընտրիր քո Instagram հաշիվը։',
           'Ընտրիր <strong>Some of your information</strong> և նշիր միայն <strong>Followers and following</strong>։',
           'Սեղմիր <strong>Download to device</strong>, իսկ <strong>Format</strong> դաշտում անպայման ընտրիր <span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 font-semibold">JSON</span> (ոչ թե HTML)։',
-          'Երբ ֆայլը պատրաստ լինի, ներբեռնիր <strong>.zip</strong> արխիվը և գցիր այս կայքի մեջ։'
+          'Երբ ֆայլը պատրաստ լինի, ներբեռնիր <strong>.zip</strong> արխիվը և ընտրիր այստեղ։'
         ],
         guideCloseBtn: 'Հասկանալի է',
         dateLocale: 'hy-AM'
@@ -417,9 +421,10 @@
         heroBadge: '100% Private • No password • Runs in your browser',
         heroTitle: 'See who <span class="insta-text-gradient">doesn’t follow</span> you back',
         heroSubtitle: 'Upload your exported Instagram <strong>.zip</strong> archive or <strong>followers_1.json</strong> and <strong>following.json</strong> files. Nothing is sent to any server — all checks run locally in your browser.',
-        dropTitle: 'Drag and drop your Instagram files here',
-        dropSubtitle: 'Supports <span class="text-zinc-200 font-medium">.zip</span> archive or <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>',
-        selectFilesBtn: 'Choose files from device',
+        dropTitle: 'Select or drop your Instagram file',
+        dropSubtitle: 'Tap the button to pick your <span class="text-zinc-200 font-medium">.zip</span> archive or <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>',
+        selectFilesBtn: 'Choose file from device',
+        mobileGuideBtn: 'Where to find file',
         processing: 'Processing files...',
         missingFilesError: 'Could not find both files (<strong>followers_1.json</strong> and <strong>following.json</strong>). Make sure you exported in <strong>JSON</strong> format.',
         readError: 'An error occurred while reading the file. Check that the file is not corrupted.',
@@ -466,7 +471,7 @@
           'Tap <strong>Download or transfer information</strong> → choose your Instagram account.',
           'Choose <strong>Some of your information</strong> and select only <strong>Followers and following</strong>.',
           'Tap <strong>Download to device</strong> and set <strong>Format</strong> to <span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 font-semibold">JSON</span> (not HTML).',
-          'Once ready, download the <strong>.zip</strong> archive and drop it here.'
+          'Once ready, download the <strong>.zip</strong> archive and select it here.'
         ],
         guideCloseBtn: 'Got it',
         dateLocale: 'en-US'
@@ -479,9 +484,10 @@
         heroBadge: '100% Безопасно • Без пароля • Работает в браузере',
         heroTitle: 'Узнай, кто <span class="insta-text-gradient">не отвечает</span> взаимностью',
         heroSubtitle: 'Загрузите архив <strong>.zip</strong> из Instagram или файлы <strong>followers_1.json</strong> и <strong>following.json</strong>. Данные никуда не отправляются — всё проверяется прямо в вашем браузере.',
-        dropTitle: 'Перетащите файлы Instagram сюда',
-        dropSubtitle: 'Поддерживается архив <span class="text-zinc-200 font-medium">.zip</span> или файлы <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>',
-        selectFilesBtn: 'Выбрать файлы на устройстве',
+        dropTitle: 'Выберите или перетащите файл Instagram',
+        dropSubtitle: 'Нажмите кнопку и выберите <span class="text-zinc-200 font-medium">.zip</span> архив или <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>',
+        selectFilesBtn: 'Выбрать файл на устройстве',
+        mobileGuideBtn: 'Где найти файл',
         processing: 'Обработка файлов...',
         missingFilesError: 'Не удалось найти оба файла (<strong>followers_1.json</strong> и <strong>following.json</strong>). Убедитесь, что вы выбрали формат <strong>JSON</strong>.',
         readError: 'Ошибка при чтении файла. Проверьте, что файл не повреждён.',
@@ -528,7 +534,7 @@
           'Нажмите <strong>Download or transfer information</strong> → выберите ваш аккаунт Instagram.',
           'Выберите <strong>Some of your information</strong> и отметьте только <strong>Followers and following</strong>.',
           'Нажмите <strong>Download to device</strong> и в поле <strong>Format</strong> обязательно выберите <span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 font-semibold">JSON</span> (не HTML).',
-          'Когда архив будет готов, скачайте <strong>.zip</strong> и перетащите его сюда.'
+          'Когда архив будет готов, скачайте <strong>.zip</strong> и выберите его здесь.'
         ],
         guideCloseBtn: 'Понятно',
         dateLocale: 'ru-RU'
@@ -550,6 +556,10 @@
 
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
+
+    function triggerFilePicker() {
+      fileInput.click();
+    }
 
     function t(key) {
       return TRANSLATIONS[currentLang][key] ?? TRANSLATIONS.hy[key];
@@ -577,6 +587,7 @@
       document.getElementById('dropTitle').textContent = t('dropTitle');
       document.getElementById('dropSubtitle').innerHTML = t('dropSubtitle');
       document.getElementById('selectFilesBtn').textContent = t('selectFilesBtn');
+      document.getElementById('mobileGuideBtn').textContent = t('mobileGuideBtn');
 
       document.getElementById('resultsTitle').textContent = t('resultsTitle');
       document.getElementById('resetBtnText').textContent = t('resetBtn');
