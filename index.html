@@ -1,0 +1,571 @@
+mkdir -p ~/Desktop/instacheck && cat << 'EOF' > ~/Desktop/instacheck/index.html
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstaCheck — Ո՞վ քեզ հետ չի հետևում Instagram-ում</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Armenian', 'Plus Jakarta Sans', sans-serif;
+      background-color: #09090b;
+      color: #fafafa;
+    }
+    .insta-gradient {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+    .insta-text-gradient {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(24, 24, 27, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .drop-active {
+      border-color: #ec4899 !important;
+      background: rgba(236, 72, 153, 0.08) !important;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #18181b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3f3f46;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52525b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pink-500 selection:text-white">
+
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-pink-600/15 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-40 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <header class="border-b border-zinc-800/80 bg-zinc-950/60 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl insta-gradient flex items-center justify-center shadow-lg shadow-pink-500/20">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <span class="font-bold text-xl tracking-tight">Insta<span class="insta-text-gradient">Check</span></span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="toggleGuideModal()" class="text-xs sm:text-sm font-medium text-zinc-300 hover:text-white bg-zinc-800/80 hover:bg-zinc-800 px-3.5 py-2 rounded-lg border border-zinc-700/60 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Ինչպե՞ս ներբեռնել ֆայլը
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div id="heroSection" class="text-center max-w-2xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        100% Անվտանգ • Առանց գաղտնաբառի • Աշխատում է բրաուզերում
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+        Տես՝ ովքեր <span class="insta-text-gradient">փոխադարձ չեն</span> հետևում քեզ
+      </h1>
+      <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+        Վերբեռնիր Instagram-ից արտահանված <strong>.zip</strong> արխիվը կամ <strong>followers_1.json</strong> և <strong>following.json</strong> ֆայլերը։ Քո տվյալները ոչ մի սերվեր չեն ուղարկվում. ամբողջ ստուգումը կատարվում է հենց քո սարքում։
+      </p>
+    </div>
+
+    <div id="uploadSection" class="max-w-2xl mx-auto">
+      <div id="dropZone" class="glass-card rounded-2xl p-8 sm:p-12 border-2 border-dashed border-zinc-700/80 hover:border-pink-500/60 transition-all cursor-pointer text-center group relative">
+        <input type="file" id="fileInput" class="hidden" accept=".zip,.json" multiple />
+        
+        <div class="w-16 h-16 rounded-2xl bg-zinc-800/90 group-hover:scale-105 transition-transform mx-auto flex items-center justify-center mb-5 border border-zinc-700">
+          <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+        </div>
+
+        <h3 class="text-lg sm:text-xl font-bold text-white mb-2">
+          Քաշիր և գցիր Instagram-ի ֆայլերը այստեղ
+        </h3>
+        <p class="text-zinc-400 text-xs sm:text-sm mb-6">
+          Աջակցում է <span class="text-zinc-200 font-medium">.zip</span> արխիվ կամ <span class="text-zinc-200 font-medium">followers_1.json</span> + <span class="text-zinc-200 font-medium">following.json</span>
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button type="button" onclick="document.getElementById('fileInput').click()" class="w-full sm:w-auto px-6 py-3 rounded-xl insta-gradient font-semibold text-sm text-white shadow-lg shadow-pink-600/25 hover:opacity-95 transition">
+            Ընտրել ֆայլերը համակարգչից
+          </button>
+          <button type="button" onclick="loadDemoData(event)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700/80 border border-zinc-700 font-medium text-sm text-zinc-200 transition">
+            Փորձել Դեմո տվյալներով
+          </button>
+        </div>
+      </div>
+
+      <div id="statusBox" class="hidden mt-4 p-4 rounded-xl bg-zinc-900 border border-zinc-800 text-sm"></div>
+    </div>
+
+    <div id="resultsSection" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-zinc-800">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Ստուգման արդյունքները</h2>
+          <p id="fileSummaryText" class="text-xs sm:text-sm text-zinc-400 mt-0.5"></p>
+        </div>
+        <button onclick="resetApp()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs sm:text-sm font-medium text-zinc-200 border border-zinc-700 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Նոր ֆայլ վերբեռնել
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="text-zinc-400 text-xs font-medium mb-1">Հետևորդներ (Followers)</div>
+          <div id="statFollowers" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="text-zinc-400 text-xs font-medium mb-1">Հետևում ես (Following)</div>
+          <div id="statFollowing" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 border-pink-500/30 bg-pink-500/5">
+          <div class="text-pink-400 text-xs font-medium mb-1">Հետ չեն հետևում</div>
+          <div id="statNotFollowingBack" class="text-2xl sm:text-3xl font-extrabold text-pink-400">0</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="text-emerald-400 text-xs font-medium mb-1">Փոխադարձ (Mutual)</div>
+          <div id="statMutual" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0</div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchTab('notFollowingBack')" id="tab-notFollowingBack" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-pink-600 text-white">
+            Հետ չեն հետևում (<span id="badge-notFollowingBack">0</span>)
+          </button>
+          <button onclick="switchTab('iDontFollowBack')" id="tab-iDontFollowBack" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-zinc-800/80 text-zinc-300 hover:bg-zinc-800">
+            Դու հետ չես հետևում (<span id="badge-iDontFollowBack">0</span>)
+          </button>
+          <button onclick="switchTab('mutual')" id="tab-mutual" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-zinc-800/80 text-zinc-300 hover:bg-zinc-800">
+            Փոխադարձ (<span id="badge-mutual">0</span>)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 md:w-64">
+            <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" id="searchInput" oninput="renderList()" placeholder="Որոնել username..." class="w-full bg-zinc-900 border border-zinc-700/80 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-pink-500" />
+          </div>
+
+          <button onclick="copyCurrentList()" title="Պատճենել ցանկը" class="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </button>
+
+          <button onclick="downloadCSV()" title="Ներբեռնել CSV" class="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div id="userListContainer" class="divide-y divide-zinc-800/80 max-h-[540px] overflow-y-auto">
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="guideModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative">
+      <button onclick="toggleGuideModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+        <span class="w-7 h-7 rounded-lg insta-gradient flex items-center justify-center text-sm">?</span>
+        Ինչպե՞ս ներբեռնել Instagram-ի տվյալները
+      </h3>
+
+      <ol class="space-y-3 text-sm text-zinc-300 list-decimal list-inside leading-relaxed">
+        <li>Բացիր Instagram-ը և մտիր <strong>Settings and activity → Accounts Center</strong>։</li>
+        <li>Ընտրիր <strong>Your information and permissions → Download your information</strong>։</li>
+        <li>Սեղմիր <strong>Download or transfer information</strong> → ընտրիր քո Instagram հաշիվը։</li>
+        <li>Ընտրիր <strong>Some of your information</strong> և նշիր միայն <strong>Followers and following</strong>։</li>
+        <li>Սեղմիր <strong>Download to device</strong>, իսկ <strong>Format</strong> դաշտում անպայման ընտրիր <span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 font-semibold">JSON</span> (ոչ թե HTML)։</li>
+        <li>Երբ ֆայլը պատրաստ լինի, ներբեռնիր <strong>.zip</strong> արխիվը և գցիր այս կայքի մեջ։</li>
+      </ol>
+
+      <div class="mt-6 pt-4 border-t border-zinc-800 flex justify-end">
+        <button onclick="toggleGuideModal()" class="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-semibold text-white transition">
+          Հասկանալի է
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-zinc-800 border border-zinc-700 text-white text-sm px-4 py-3 rounded-xl shadow-xl"></div>
+
+  <script>
+    let analysisData = {
+      followers: [],
+      following: [],
+      notFollowingBack: [],
+      iDontFollowBack: [],
+      mutual: []
+    };
+    let currentTab = 'notFollowingBack';
+
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, e => {
+        e.preventDefault();
+        e.stopPropagation();
+      });
+    });
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropZone.addEventListener(eventName, () => dropZone.classList.add('drop-active'));
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropZone.addEventListener(eventName, () => dropZone.classList.remove('drop-active'));
+    });
+
+    dropZone.addEventListener('drop', e => {
+      const files = Array.from(e.dataTransfer.files);
+      if (files.length) handleFiles(files);
+    });
+
+    fileInput.addEventListener('change', e => {
+      const files = Array.from(e.target.files);
+      if (files.length) handleFiles(files);
+    });
+
+    function showStatus(msg, isError = false) {
+      const box = document.getElementById('statusBox');
+      box.classList.remove('hidden');
+      box.className = `mt-4 p-4 rounded-xl border text-sm ${
+        isError
+          ? 'bg-red-500/10 border-red-500/30 text-red-300'
+          : 'bg-zinc-900 border-zinc-800 text-zinc-300'
+      }`;
+      box.innerHTML = msg;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function extractUsernames(rawJson) {
+      const users = new Map();
+
+      function walk(node) {
+        if (!node) return;
+        if (Array.isArray(node)) {
+          node.forEach(walk);
+          return;
+        }
+        if (typeof node === 'object') {
+          if (Array.isArray(node.string_list_data)) {
+            for (const item of node.string_list_data) {
+              let username = (item && item.value) ? item.value.trim() : '';
+              if (!username && typeof node.title === 'string') {
+                username = node.title.trim();
+              }
+              if (!username && item && typeof item.href === 'string') {
+                const match = item.href.match(/instagram\.com\/(?:_u\/)?([^/?#]+)/i);
+                if (match) username = match[1].trim();
+              }
+              if (username) {
+                const clean = username.toLowerCase();
+                users.set(clean, {
+                  username: username,
+                  timestamp: item.timestamp || null,
+                  href: item.href || `https://www.instagram.com/${username}/`
+                });
+              }
+            }
+          }
+          for (const key of Object.keys(node)) {
+            if (key !== 'string_list_data') {
+              walk(node[key]);
+            }
+          }
+        }
+      }
+
+      walk(rawJson);
+      return users;
+    }
+
+    async function handleFiles(files) {
+      showStatus('Ֆայլերը մշակվում են...');
+      let followerJsons = [];
+      let followingJsons = [];
+
+      try {
+        for (const file of files) {
+          const name = file.name.toLowerCase();
+
+          if (name.endsWith('.zip')) {
+            const zip = await JSZip.loadAsync(file);
+            const entries = Object.keys(zip.files);
+
+            for (const path of entries) {
+              const lowerPath = path.toLowerCase();
+              if (!lowerPath.endsWith('.json') || zip.files[path].dir) continue;
+              const fileName = lowerPath.split('/').pop();
+
+              if (fileName.startsWith('followers')) {
+                const text = await zip.files[path].async('string');
+                followerJsons.push(JSON.parse(text));
+              } else if (fileName.startsWith('following')) {
+                const text = await zip.files[path].async('string');
+                followingJsons.push(JSON.parse(text));
+              }
+            }
+          } else if (name.endsWith('.json')) {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+
+            if (name.includes('follower') && !name.includes('following')) {
+              followerJsons.push(parsed);
+            } else if (name.includes('following')) {
+              followingJsons.push(parsed);
+            } else if (parsed && parsed.relationships_following) {
+              followingJsons.push(parsed);
+            } else {
+              followerJsons.push(parsed);
+            }
+          }
+        }
+
+        if (followerJsons.length === 0 || followingJsons.length === 0) {
+          showStatus(
+            'Չհաջողվեց գտնել երկու ֆայլերն էլ (<strong>followers_1.json</strong> և <strong>following.json</strong>)։ Համոզվիր, որ ներբեռնել ես <strong>JSON</strong> ֆորմատով։',
+            true
+          );
+          return;
+        }
+
+        const followersMap = new Map();
+        followerJsons.forEach(j => {
+          extractUsernames(j).forEach((val, key) => followersMap.set(key, val));
+        });
+
+        const followingMap = new Map();
+        followingJsons.forEach(j => {
+          extractUsernames(j).forEach((val, key) => followingMap.set(key, val));
+        });
+
+        computeResults(followersMap, followingMap, `${followerJsons.length} followers ֆայլ և ${followingJsons.length} following ֆայլ`);
+      } catch (err) {
+        console.error(err);
+        showStatus('Սխալ առաջացավ ֆայլը կարդալիս։ Ստուգիր, որ ֆայլը վնասված չէ։', true);
+      }
+    }
+
+    function computeResults(followersMap, followingMap, sourceLabel) {
+      const notFollowingBack = [];
+      const iDontFollowBack = [];
+      const mutual = [];
+
+      followingMap.forEach((user, key) => {
+        if (followersMap.has(key)) {
+          mutual.push(user);
+        } else {
+          notFollowingBack.push(user);
+        }
+      });
+
+      followersMap.forEach((user, key) => {
+        if (!followingMap.has(key)) {
+          iDontFollowBack.push(user);
+        }
+      });
+
+      const sortFn = (a, b) => (b.timestamp || 0) - (a.timestamp || 0);
+      notFollowingBack.sort(sortFn);
+      iDontFollowBack.sort(sortFn);
+      mutual.sort(sortFn);
+
+      analysisData = {
+        followers: Array.from(followersMap.values()),
+        following: Array.from(followingMap.values()),
+        notFollowingBack,
+        iDontFollowBack,
+        mutual
+      };
+
+      document.getElementById('statFollowers').textContent = followersMap.size.toLocaleString();
+      document.getElementById('statFollowing').textContent = followingMap.size.toLocaleString();
+      document.getElementById('statNotFollowingBack').textContent = notFollowingBack.length.toLocaleString();
+      document.getElementById('statMutual').textContent = mutual.length.toLocaleString();
+
+      document.getElementById('badge-notFollowingBack').textContent = notFollowingBack.length;
+      document.getElementById('badge-iDontFollowBack').textContent = iDontFollowBack.length;
+      document.getElementById('badge-mutual').textContent = mutual.length;
+
+      document.getElementById('fileSummaryText').textContent = `Մշակված է՝ ${sourceLabel}`;
+
+      document.getElementById('heroSection').classList.add('hidden');
+      document.getElementById('uploadSection').classList.add('hidden');
+      document.getElementById('resultsSection').classList.remove('hidden');
+
+      switchTab('notFollowingBack');
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-zinc-800/80 text-zinc-300 hover:bg-zinc-800';
+      });
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-pink-600 text-white shadow-md shadow-pink-600/20';
+      renderList();
+    }
+
+    function formatDate(ts) {
+      if (!ts) return '';
+      const d = new Date(ts * 1000);
+      return d.toLocaleDateString('hy-AM', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function renderList() {
+      const container = document.getElementById('userListContainer');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const list = analysisData[currentTab] || [];
+
+      const filtered = query
+        ? list.filter(u => u.username.toLowerCase().includes(query))
+        : list;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-12 text-center text-zinc-400 text-sm">
+            Այս բաժնում արդյունքներ չկան։
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((user, idx) => {
+        const initial = user.username.charAt(0).toUpperCase();
+        const dateStr = formatDate(user.timestamp);
+        return `
+          <div class="px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 hover:bg-zinc-800/40 transition">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <span class="text-xs text-zinc-500 w-6 text-right font-mono">${idx + 1}</span>
+              <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-zinc-800 to-zinc-700 border border-zinc-600/60 flex items-center justify-center font-bold text-sm text-pink-400 shrink-0">
+                ${initial}
+              </div>
+              <div class="min-w-0">
+                <a href="${user.href}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sm sm:text-base text-white hover:text-pink-400 transition truncate block">
+                  @${user.username}
+                </a>
+                ${dateStr ? `<div class="text-xs text-zinc-500">${dateStr}</div>` : ''}
+              </div>
+            </div>
+
+            <a href="${user.href}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-pink-600 text-zinc-200 hover:text-white text-xs font-medium border border-zinc-700 hover:border-pink-500 transition flex items-center gap-1.5">
+              Բացել էջը
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyCurrentList() {
+      const list = analysisData[currentTab] || [];
+      if (!list.length) return;
+      const text = list.map(u => `@${u.username}`).join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`Պատճենվեց ${list.length} օգտանուն`);
+      });
+    }
+
+    function downloadCSV() {
+      const list = analysisData[currentTab] || [];
+      if (!list.length) return;
+      const rows = [['Username', 'Profile URL', 'Date']];
+      list.forEach(u => {
+        rows.push([u.username, u.href, formatDate(u.timestamp)]);
+      });
+      const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(r => r.join(',')).join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `instacheck_${currentTab}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function resetApp() {
+      fileInput.value = '';
+      document.getElementById('statusBox').classList.add('hidden');
+      document.getElementById('resultsSection').classList.add('hidden');
+      document.getElementById('heroSection').classList.remove('hidden');
+      document.getElementById('uploadSection').classList.remove('hidden');
+    }
+
+    function toggleGuideModal() {
+      document.getElementById('guideModal').classList.toggle('hidden');
+    }
+
+    function loadDemoData(e) {
+      e.stopPropagation();
+      const demoFollowers = new Map([
+        ['armen_dev', { username: 'armen_dev', timestamp: 1730000000, href: 'https://www.instagram.com/armen_dev/' }],
+        ['ani.design', { username: 'ani.design', timestamp: 1729000000, href: 'https://www.instagram.com/ani.design/' }],
+        ['tech_yerevan', { username: 'tech_yerevan', timestamp: 1728000000, href: 'https://www.instagram.com/tech_yerevan/' }],
+        ['nare_art', { username: 'nare_art', timestamp: 1727000000, href: 'https://www.instagram.com/nare_art/' }]
+      ]);
+
+      const demoFollowing = new Map([
+        ['armen_dev', { username: 'armen_dev', timestamp: 1730000000, href: 'https://www.instagram.com/armen_dev/' }],
+        ['ani.design', { username: 'ani.design', timestamp: 1729000000, href: 'https://www.instagram.com/ani.design/' }],
+        ['cristiano', { username: 'cristiano', timestamp: 1731000000, href: 'https://www.instagram.com/cristiano/' }],
+        ['linux_foundation', { username: 'linux_foundation', timestamp: 1730500000, href: 'https://www.instagram.com/linux_foundation/' }],
+        ['design_weekly', { username: 'design_weekly', timestamp: 1726000000, href: 'https://www.instagram.com/design_weekly/' }]
+      ]);
+
+      computeResults(demoFollowers, demoFollowing, 'Դեմո տվյալներ');
+    }
+  </script>
+</body>
+</html>
+EOF
