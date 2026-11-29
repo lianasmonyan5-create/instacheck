@@ -7,15 +7,18 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
-      --bg: #070b08;
-      --card: #0e1510;
-      --card-hover: #142018;
-      --border: #1e3324;
-      --green: #00ff66;
-      --green-dim: rgba(0, 255, 102, 0.14);
-      --red: #ff4d4d;
-      --text: #e8f5ec;
-      --muted: #86a38e;
+      --bg: #0b0a0f;
+      --card: #16131d;
+      --card-hover: #1f1a29;
+      --border: #2c243b;
+      --ig-gradient: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --ig-pink: #e1306c;
+      --ig-purple: #833ab4;
+      --ig-orange: #f77737;
+      --ig-dim: rgba(225, 48, 108, 0.14);
+      --danger: #ff3b5c;
+      --text: #fafafa;
+      --muted: #a89fb8;
     }
 
     * {
@@ -49,10 +52,12 @@
     }
 
     .logo {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      color: var(--green);
-      letter-spacing: 0.5px;
+      background: var(--ig-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.4px;
     }
 
     .lang-switch {
@@ -69,19 +74,20 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s;
     }
 
     .lang-btn.active {
-      background: var(--green-dim);
-      color: var(--green);
-      border-color: var(--green);
+      background: var(--ig-dim);
+      color: var(--ig-pink);
+      border-color: var(--ig-pink);
     }
 
     /* Visual Guide Carousel */
     .guide-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       margin-bottom: 16px;
     }
@@ -101,12 +107,13 @@
 
     .ig-link {
       font-size: 0.8rem;
-      color: var(--green);
+      color: #fff;
+      font-weight: 600;
       text-decoration: none;
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(0, 255, 102, 0.06);
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: var(--ig-gradient);
+      box-shadow: 0 2px 10px rgba(225, 48, 108, 0.3);
     }
 
     .steps-scroll {
@@ -129,26 +136,27 @@
     .step-card {
       flex: 0 0 155px;
       scroll-snap-align: start;
-      background: #090e0a;
+      background: #100d16;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 8px;
       text-align: center;
       cursor: pointer;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
     .step-card:hover {
-      border-color: var(--green);
+      border-color: var(--ig-pink);
+      transform: translateY(-2px);
     }
 
     .step-badge {
       display: inline-block;
-      background: var(--green-dim);
-      color: var(--green);
+      background: var(--ig-gradient);
+      color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 99px;
       margin-bottom: 6px;
     }
@@ -157,8 +165,8 @@
       width: 100%;
       height: 230px;
       object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid #1a281e;
+      border-radius: 8px;
+      border: 1px solid #261f33;
       display: block;
       margin-bottom: 6px;
     }
@@ -171,29 +179,32 @@
 
     /* Upload Box */
     .upload-zone {
+      display: block;
       background: var(--card);
-      border: 1.5px dashed var(--green);
-      border-radius: 14px;
+      border: 1.5px dashed var(--ig-pink);
+      border-radius: 16px;
       padding: 22px 16px;
       text-align: center;
       cursor: pointer;
       margin-bottom: 18px;
-      transition: background 0.2s;
+      transition: background 0.2s, border-color 0.2s;
     }
 
     .upload-zone:hover {
       background: var(--card-hover);
+      border-color: var(--ig-orange);
     }
 
     .upload-btn {
       display: inline-block;
-      background: var(--green);
-      color: #031207;
-      font-weight: 800;
+      background: var(--ig-gradient);
+      color: #fff;
+      font-weight: 700;
       font-size: 0.95rem;
-      padding: 11px 22px;
-      border-radius: 10px;
+      padding: 11px 24px;
+      border-radius: 99px;
       margin-bottom: 8px;
+      box-shadow: 0 4px 15px rgba(220, 39, 67, 0.35);
     }
 
     .upload-hint {
@@ -222,7 +233,7 @@
     .stat-card {
       background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px 12px;
       text-align: center;
       cursor: pointer;
@@ -236,30 +247,33 @@
     }
 
     .stat-card.active {
-      border-color: var(--green);
-      background: var(--green-dim);
-      box-shadow: 0 0 16px rgba(0, 255, 102, 0.15);
+      border-color: var(--ig-pink);
+      background: var(--ig-dim);
+      box-shadow: 0 0 18px rgba(225, 48, 108, 0.2);
     }
 
     .stat-card.danger.active {
-      border-color: var(--red);
-      background: rgba(255, 77, 77, 0.12);
-      box-shadow: 0 0 16px rgba(255, 77, 77, 0.15);
+      border-color: var(--danger);
+      background: rgba(255, 59, 92, 0.15);
+      box-shadow: 0 0 18px rgba(255, 59, 92, 0.22);
     }
 
     .stat-num {
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       font-weight: 800;
       color: var(--text);
       margin-bottom: 4px;
     }
 
     .stat-card.active .stat-num {
-      color: var(--green);
+      background: var(--ig-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .stat-card.danger .stat-num {
-      color: var(--red);
+      color: var(--danger);
+      -webkit-text-fill-color: var(--danger);
     }
 
     .stat-label {
@@ -276,7 +290,7 @@
     .results-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       display: none;
     }
@@ -287,18 +301,18 @@
 
     .search-bar {
       width: 100%;
-      background: #080d09;
+      background: #100d16;
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
       font-size: 0.9rem;
       margin-bottom: 12px;
       outline: none;
     }
 
     .search-bar:focus {
-      border-color: var(--green);
+      border-color: var(--ig-pink);
     }
 
     .user-list {
@@ -314,10 +328,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #090e0a;
-      border: 1px solid #18261c;
-      padding: 10px 12px;
-      border-radius: 10px;
+      background: #100d16;
+      border: 1px solid #241d30;
+      padding: 10px 14px;
+      border-radius: 12px;
     }
 
     .username {
@@ -327,14 +341,13 @@
     }
 
     .open-btn {
-      background: var(--green-dim);
-      color: var(--green);
+      background: var(--ig-gradient);
+      color: #fff;
       text-decoration: none;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 7px;
-      border: 1px solid rgba(0, 255, 102, 0.3);
+      padding: 6px 12px;
+      border-radius: 99px;
     }
 
     /* Paywall Box */
@@ -344,7 +357,7 @@
     }
 
     .paywall h3 {
-      color: var(--red);
+      color: var(--danger);
       margin-bottom: 8px;
       font-size: 1.05rem;
     }
@@ -366,11 +379,11 @@
 
     .code-input {
       flex: 1;
-      background: #080d09;
+      background: #100d16;
       border: 1px solid var(--border);
-      color: var(--green);
+      color: var(--ig-pink);
       padding: 10px;
-      border-radius: 9px;
+      border-radius: 10px;
       text-align: center;
       font-weight: 700;
       letter-spacing: 1px;
@@ -378,18 +391,22 @@
       outline: none;
     }
 
+    .code-input:focus {
+      border-color: var(--ig-pink);
+    }
+
     .unlock-btn {
-      background: var(--green);
-      color: #031207;
+      background: var(--ig-gradient);
+      color: #fff;
       border: none;
-      padding: 10px 16px;
-      border-radius: 9px;
-      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .error-msg {
-      color: var(--red);
+      color: var(--danger);
       font-size: 0.8rem;
       margin-top: 8px;
       min-height: 18px;
@@ -400,7 +417,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.88);
+      background: rgba(8, 6, 12, 0.9);
       z-index: 999;
       justify-content: center;
       align-items: center;
@@ -414,23 +431,23 @@
     .modal img {
       max-width: 100%;
       max-height: 88vh;
-      border-radius: 12px;
-      border: 1px solid var(--green);
+      border-radius: 14px;
+      border: 2px solid var(--ig-pink);
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="logo">&gt;_ InstaCheck</div>
+      <div class="logo">InstaCheck</div>
       <div class="lang-switch">
-        <button class="lang-btn active" onclick="setLang('hy')">ՀԱՅ</button>
-        <button class="lang-btn" onclick="setLang('en')">ENG</button>
-        <button class="lang-btn" onclick="setLang('ru')">РУС</button>
+        <button class="lang-btn active" onclick="setLang('hy', this)">ՀԱՅ</button>
+        <button class="lang-btn" onclick="setLang('en', this)">ENG</button>
+        <button class="lang-btn" onclick="setLang('ru', this)">РУС</button>
       </div>
     </header>
 
-    <!-- Visual Step-by-Step Guide (No Long Text) -->
+    <!-- Visual Step-by-Step Guide -->
     <div class="guide-box">
       <div class="guide-header">
         <div class="guide-title" id="t-guide-title">Ինչպես ներբեռնել ֆայլը (7 քայլ)</div>
@@ -478,7 +495,7 @@
     <!-- Upload Area -->
     <label class="upload-zone" for="fileInput">
       <div class="upload-btn" id="t-upload-btn">Ընտրել ZIP կամ JSON ֆայլը</div>
-      <div class="upload-hint" id="t-upload-hint">Ամեն ինչ մշակվում է միայն քո հեռախոսում/համակարգչում</div>
+      <div class="upload-hint" id="t-upload-hint">Ամեն ինչ մշակվում է միայն քո սարքում</div>
       <input type="file" id="fileInput" accept=".zip,.json,application/zip,application/json" multiple />
     </label>
 
@@ -502,7 +519,7 @@
       </div>
     </div>
 
-    <!-- Results Container (Opens directly when clicking a square) -->
+    <!-- Results Container -->
     <div class="results-box" id="resultsBox">
       <div id="paywallSection" class="paywall" style="display: none;">
         <h3 id="t-lock-title">🔒 Ցուցակը փակ է</h3>
@@ -521,13 +538,12 @@
     </div>
   </div>
 
-  <!-- Lightbox Modal for Zooming Step Images -->
+  <!-- Lightbox Modal -->
   <div class="modal" id="imgModal" onclick="this.classList.remove('open')">
     <img id="modalImg" src="" alt="Step Preview" />
   </div>
 
   <script>
-    // Replace or keep your SHA-256 valid code hashes here
     const VALID_CODE_HASHES = [
       "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
     ];
@@ -615,10 +631,10 @@
       }
     };
 
-    function setLang(lang) {
+    function setLang(lang, btnEl) {
       currentLang = lang;
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
-      event.target.classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
       const t = i18n[lang];
       document.getElementById("t-guide-title").textContent = t.guideTitle;
       document.getElementById("t-ig-link").textContent = t.igLink;
