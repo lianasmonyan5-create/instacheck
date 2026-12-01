@@ -85,6 +85,114 @@
       border-color: var(--ig-pink);
     }
 
+    /* Admin Owner Panel (Visible ONLY with ?admin=1) */
+    .admin-panel {
+      display: none;
+      background: #14101d;
+      border: 1.5px solid var(--ig-pink);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 24px rgba(225, 48, 108, 0.18);
+    }
+
+    .admin-panel.visible {
+      display: block;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .admin-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ig-pink);
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .admin-mini-btn {
+      background: var(--card-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-mini-btn:hover {
+      border-color: var(--ig-pink);
+    }
+
+    .admin-login-row {
+      display: flex;
+      gap: 8px;
+      max-width: 400px;
+    }
+
+    .admin-secret-input {
+      flex: 1;
+      background: #0d0a12;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .admin-secret-input:focus {
+      border-color: var(--ig-pink);
+    }
+
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .admin-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .admin-stat-box {
+      background: #0d0a12;
+      border: 1px solid #261f33;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .admin-stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .admin-stat-val.highlight {
+      color: var(--ok);
+    }
+
+    .admin-stat-lbl {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
     /* Visual Guide Carousel */
     .guide-box {
       background: var(--card);
@@ -411,7 +519,7 @@
       border-radius: 99px;
     }
 
-    /* Paywall Box (Shown only after files are loaded) */
+    /* Paywall Box */
     .paywall {
       text-align: center;
       padding: 18px 12px;
@@ -528,7 +636,7 @@
       min-height: 18px;
     }
 
-    /* Image Lightbox Modal with Touch Swipe & Keyboard Support */
+    /* Image Lightbox Modal */
     .modal {
       display: none;
       position: fixed;
@@ -633,6 +741,54 @@
       </div>
     </header>
 
+    <!-- Owner Admin Panel (Only visible when URL has ?admin=1) -->
+    <div class="admin-panel" id="adminPanel">
+      <div class="admin-header">
+        <div class="admin-title">👑 Կայքի Սեփականատիրոջ Վահանակ</div>
+        <div class="admin-actions" id="adminControls" style="display: none;">
+          <button type="button" class="admin-mini-btn" onclick="loadAdminStats()">🔄 Թարմացնել</button>
+          <button type="button" class="admin-mini-btn" onclick="logoutAdmin()">Դուրս գալ</button>
+        </div>
+      </div>
+
+      <div id="adminLoginBox">
+        <div class="admin-login-row">
+          <input type="password" id="adminSecretInput" class="admin-secret-input" placeholder="Մուտքագրիր ADMIN_SECRET գաղտնաբառը" />
+          <button type="button" class="unlock-btn" onclick="loginAdmin()">Մուտք</button>
+        </div>
+        <div class="error-msg" id="adminError"></div>
+      </div>
+
+      <div id="adminStatsBox" style="display: none;">
+        <div class="admin-stats-grid">
+          <div class="admin-stat-box">
+            <div class="admin-stat-val" id="st-visits">0</div>
+            <div class="admin-stat-lbl">Մտել են կայք</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-val" id="st-checked">0</div>
+            <div class="admin-stat-lbl">Ֆայլ ստուգել են</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-val" id="st-avg-sec">0 վրկ</div>
+            <div class="admin-stat-lbl">Միջին ժամանակը կայքում</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-val" id="st-total-sec">0 վրկ</div>
+            <div class="admin-stat-lbl">Ընդհանուր վայրկյաններ</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-val highlight" id="st-paid">0</div>
+            <div class="admin-stat-lbl">Վճարած / ստացած կոդ</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-val highlight" id="st-used">0</div>
+            <div class="admin-stat-lbl">Կայքում բացված կոդ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Visual Step-by-Step Guide -->
     <div class="guide-box">
       <div class="guide-header">
@@ -706,7 +862,7 @@
       </div>
     </div>
 
-    <!-- Results Container (Shown only after files are uploaded & category selected) -->
+    <!-- Results Container -->
     <div class="results-box" id="resultsBox">
       <div id="listSection">
         <div class="list-summary" id="listSummary"></div>
@@ -736,7 +892,7 @@
     </div>
   </div>
 
-  <!-- Lightbox Modal with Swipe & Arrow Keys -->
+  <!-- Lightbox Modal -->
   <div class="modal" id="imgModal" onclick="handleModalBackdropClick(event)">
     <button class="modal-close" type="button" onclick="closeModal()" aria-label="Close">✕</button>
     <button class="modal-nav prev" type="button" onclick="changeStep(-1)" aria-label="Previous">‹</button>
@@ -751,7 +907,10 @@
   </div>
 
   <script>
-    const VERIFY_URL = "https://instacheck-api.lianasmonyan5-1f8.workers.dev/verify";
+    const API_BASE = "https://instacheck-api.lianasmonyan5-1f8.workers.dev";
+    const VERIFY_URL = `${API_BASE}/verify`;
+    const TRACK_URL = `${API_BASE}/track`;
+    const STATS_URL = `${API_BASE}/stats`;
     const BOT_URL = "https://t.me/ՔՈ_ԲՈՏԻ_USERNAME";
     const FREE_PREVIEW_LIMIT = 3;
 
@@ -767,6 +926,105 @@
 
     document.getElementById("tgBotLink").href = BOT_URL;
 
+    // --- Admin Mode & Analytics Tracking ---
+    const isAdminMode = new URLSearchParams(window.location.search).get("admin") === "1";
+    let adminSecret = sessionStorage.getItem("instacheck_admin_secret") || "";
+    const pageEnterTime = Date.now();
+    let stayReported = false;
+
+    function sendTrack(payload, useKeepalive = false) {
+      if (isAdminMode) return;
+      try {
+        fetch(TRACK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: useKeepalive
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    function reportStayTime() {
+      if (isAdminMode || stayReported) return;
+      const seconds = Math.round((Date.now() - pageEnterTime) / 1000);
+      if (seconds >= 1) {
+        stayReported = true;
+        sendTrack({ event: "stay", seconds }, true);
+      }
+    }
+
+    if (isAdminMode) {
+      document.getElementById("adminPanel").classList.add("visible");
+      if (adminSecret) {
+        loadAdminStats();
+      }
+    } else {
+      sendTrack({ event: "visit" });
+      window.addEventListener("pagehide", reportStayTime);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") {
+          reportStayTime();
+        }
+      });
+    }
+
+    document.getElementById("adminSecretInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        loginAdmin();
+      }
+    });
+
+    async function loginAdmin() {
+      const val = document.getElementById("adminSecretInput").value.trim();
+      if (!val) return;
+      adminSecret = val;
+      await loadAdminStats();
+    }
+
+    function logoutAdmin() {
+      adminSecret = "";
+      sessionStorage.removeItem("instacheck_admin_secret");
+      document.getElementById("adminStatsBox").style.display = "none";
+      document.getElementById("adminControls").style.display = "none";
+      document.getElementById("adminLoginBox").style.display = "block";
+      document.getElementById("adminSecretInput").value = "";
+    }
+
+    async function loadAdminStats() {
+      const errEl = document.getElementById("adminError");
+      errEl.textContent = "";
+
+      try {
+        const res = await fetch(STATS_URL, {
+          method: "GET",
+          headers: { "x-admin-secret": adminSecret }
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          sessionStorage.removeItem("instacheck_admin_secret");
+          errEl.textContent = data.error || "Սխալ գաղտնաբառ";
+          return;
+        }
+
+        sessionStorage.setItem("instacheck_admin_secret", adminSecret);
+        document.getElementById("adminLoginBox").style.display = "none";
+        document.getElementById("adminStatsBox").style.display = "block";
+        document.getElementById("adminControls").style.display = "flex";
+
+        document.getElementById("st-visits").textContent = data.visits ?? 0;
+        document.getElementById("st-checked").textContent = data.checkedFiles ?? 0;
+        document.getElementById("st-avg-sec").textContent = `${data.avgSeconds ?? 0} վրկ`;
+        document.getElementById("st-total-sec").textContent = `${data.totalSeconds ?? 0} վրկ`;
+        document.getElementById("st-paid").textContent = data.paidCodesIssued ?? 0;
+        document.getElementById("st-used").textContent = data.codesUsed ?? 0;
+      } catch (e) {
+        errEl.textContent = "Չհաջողվեց կապվել սերվերի հետ";
+      }
+    }
+
+    // --- Main App Logic ---
     let dataStore = {
       following: [],
       followers: [],
@@ -969,7 +1227,6 @@
       renderModalStep();
     }
 
-    // Touch swipe for mobile
     const modalEl = document.getElementById("imgModal");
     modalEl.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].clientX;
@@ -978,15 +1235,11 @@
     modalEl.addEventListener("touchend", (e) => {
       const diffX = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(diffX) > 45) {
-        if (diffX < 0) {
-          changeStep(1);
-        } else {
-          changeStep(-1);
-        }
+        if (diffX < 0) changeStep(1);
+        else changeStep(-1);
       }
     }, { passive: true });
 
-    // Keyboard navigation for desktop
     document.addEventListener("keydown", (e) => {
       if (!modalEl.classList.contains("open")) return;
       if (e.key === "ArrowRight") changeStep(1);
@@ -998,8 +1251,7 @@
       const box = document.getElementById("codeEntryBox");
       box.classList.add("open");
       setTimeout(() => {
-        const input = document.getElementById("accessCodeInput");
-        input.focus();
+        document.getElementById("accessCodeInput").focus();
       }, 150);
     }
 
@@ -1102,6 +1354,9 @@
         const notback = following.filter(u => !followersSet.has(u));
 
         dataStore = { following, followers, mutuals, notback };
+        if (!hasUploadedFiles) {
+          sendTrack({ event: "checked_files" });
+        }
         hasUploadedFiles = true;
 
         document.getElementById("count-following").textContent = following.length;
