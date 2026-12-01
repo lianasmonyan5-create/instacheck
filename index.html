@@ -405,6 +405,11 @@
       cursor: pointer;
     }
 
+    .unlock-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .error-msg {
       color: var(--danger);
       font-size: 0.8rem;
@@ -525,7 +530,7 @@
         <h3 id="t-lock-title">🔒 Ցուցակը փակ է</h3>
         <p id="t-lock-desc">Մուտքագրիր 1,000 AMD կոդը (Idram / Telcell)՝ չհետևողների ամբողջ ցանկը տեսնելու համար։</p>
         <div class="code-row">
-          <input type="text" id="accessCodeInput" class="code-input" placeholder="CODE" />
+          <input type="text" id="accessCodeInput" class="code-input" placeholder="IC-XXXXXX" />
           <button class="unlock-btn" onclick="verifyCode()" id="t-unlock-btn">Բացել</button>
         </div>
         <div class="error-msg" id="codeError"></div>
@@ -544,9 +549,7 @@
   </div>
 
   <script>
-    const VALID_CODE_HASHES = [
-      "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
-    ];
+    const VERIFY_URL = "https://instacheck-api.lianasmonyan5-1f8.workers.dev/verify";
 
     let dataStore = {
       following: [],
@@ -556,7 +559,7 @@
     };
 
     let activeCategory = null;
-    let isUnlocked = localStorage.getItem("instacheck_unlocked") === "true";
+    let isUnlocked = false;
     let currentLang = "hy";
 
     const i18n = {
@@ -579,9 +582,12 @@
         lockTitle: "🔒 Ցուցակը փակ է",
         lockDesc: "Մուտքագրիր 1,000 AMD կոդը (Idram / Telcell)՝ չհետևողների ամբողջ ցանկը տեսնելու համար։",
         unlockBtn: "Բացել",
+        checkingBtn: "...",
         searchPlaceholder: "Որոնել username...",
         openBtn: "Բացել",
-        invalidCode: "Սխալ կոդ"
+        invalidCode: "Սխալ կամ արդեն օգտագործված կոդ",
+        emptyCode: "Մուտքագրիր կոդը",
+        networkError: "Կապի սխալ սերվերի հետ"
       },
       en: {
         guideTitle: "How to download file (7 steps)",
@@ -602,9 +608,12 @@
         lockTitle: "🔒 List Locked",
         lockDesc: "Enter your 1,000 AMD access code (Idram / Telcell) to view everyone not following you back.",
         unlockBtn: "Unlock",
+        checkingBtn: "...",
         searchPlaceholder: "Search username...",
         openBtn: "Profile",
-        invalidCode: "Invalid code"
+        invalidCode: "Invalid or already used code",
+        emptyCode: "Enter your access code",
+        networkError: "Server connection error"
       },
       ru: {
         guideTitle: "Как скачать файл (7 шагов)",
@@ -625,9 +634,12 @@
         lockTitle: "🔒 Список закрыт",
         lockDesc: "Введите код доступа за 1,000 AMD (Idram / Telcell), чтобы открыть список невзаимных.",
         unlockBtn: "Открыть",
+        checkingBtn: "...",
         searchPlaceholder: "Поиск username...",
         openBtn: "Профиль",
-        invalidCode: "Неверный код"
+        invalidCode: "Неверный или уже использованный код",
+        emptyCode: "Введите код доступа",
+        networkError: "Ошибка подключения к серверу"
       }
     };
 
@@ -778,22 +790,42 @@
       });
     }
 
-    async function sha256(str) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    }
-
     async function verifyCode() {
-      const val = document.getElementById("accessCodeInput").value.trim().toUpperCase();
-      if (!val) return;
-      const hash = await sha256(val);
-      if (VALID_CODE_HASHES.includes(hash)) {
-        isUnlocked = true;
-        localStorage.setItem("instacheck_unlocked", "true");
-        document.getElementById("codeError").textContent = "";
-        selectCategory("notback");
-      } else {
-        document.getElementById("codeError").textContent = i18n[currentLang].invalidCode;
+      const inputEl = document.getElementById("accessCodeInput");
+      const errorEl = document.getElementById("codeError");
+      const btnEl = document.getElementById("t-unlock-btn");
+      const t = i18n[currentLang];
+
+      const code = inputEl.value.trim().toUpperCase();
+      errorEl.textContent = "";
+
+      if (!code) {
+        errorEl.textContent = t.emptyCode;
+        return;
+      }
+
+      btnEl.disabled = true;
+      btnEl.textContent = t.checkingBtn;
+
+      try {
+        const res = await fetch(VERIFY_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.valid) {
+          isUnlocked = true;
+          selectCategory("notback");
+        } else {
+          errorEl.textContent = data.error || t.invalidCode;
+        }
+      } catch (err) {
+        errorEl.textContent = t.networkError;
+      } finally {
+        btnEl.disabled = false;
+        btnEl.textContent = t.unlockBtn;
       }
     }
   </script>
