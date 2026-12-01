@@ -187,7 +187,7 @@
       padding: 22px 16px;
       text-align: center;
       cursor: pointer;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
       transition: background 0.2s, border-color 0.2s;
     }
 
@@ -215,50 +215,6 @@
 
     input[type="file"] {
       display: none;
-    }
-
-    /* Already Have Code Bar */
-    .already-code-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .already-code-label {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .already-code-status {
-      font-size: 0.78rem;
-      color: var(--ig-pink);
-      font-weight: 600;
-    }
-
-    .already-code-btn {
-      background: var(--ig-dim);
-      color: var(--ig-pink);
-      border: 1px solid var(--ig-pink);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .already-code-btn:hover {
-      background: var(--ig-gradient);
-      color: #fff;
-      border-color: transparent;
     }
 
     /* 4 Big Clickable Stat Squares */
@@ -402,12 +358,17 @@
       border-radius: 99px;
     }
 
-    /* Paywall Box */
+    /* Paywall Box (Shown only after files are loaded) */
     .paywall {
       text-align: center;
       padding: 18px 12px;
-      margin-top: 12px;
+      margin-top: 14px;
       border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .paywall.visible {
+      display: block;
     }
 
     .paywall h3 {
@@ -423,26 +384,47 @@
       line-height: 1.45;
     }
 
+    .paywall-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
     .tg-pay-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       background: linear-gradient(135deg, #2aabee 0%, #229ed9 100%);
       color: #fff;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 11px 20px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(36, 161, 222, 0.35);
-      transition: transform 0.15s, opacity 0.15s;
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(36, 161, 222, 0.3);
     }
 
-    .tg-pay-btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.95;
+    .have-code-toggle-btn {
+      background: var(--card-hover);
+      color: var(--text);
+      border: 1px solid var(--ig-pink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .code-entry-box {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .code-entry-box.open {
+      display: block;
     }
 
     .code-row {
@@ -650,15 +632,6 @@
       <input type="file" id="fileInput" accept=".zip,.json,application/zip,application/json" multiple />
     </label>
 
-    <!-- Already Have Code Section -->
-    <div class="already-code-box">
-      <div>
-        <div class="already-code-label" id="t-already-label">Արդեն ունե՞ս IC-... մուտքի կոդ</div>
-        <div class="already-code-status" id="t-already-status">Սկզբում բաց են առաջին 3 տողերը, մնացածը փակ է</div>
-      </div>
-      <button class="already-code-btn" type="button" onclick="focusCodeSection()" id="t-already-btn">Մուտքագրել կոդը</button>
-    </div>
-
     <!-- 4 Big Clickable Squares -->
     <div class="stats-grid">
       <div class="stat-card" id="card-following" onclick="selectCategory('following')">
@@ -679,24 +652,29 @@
       </div>
     </div>
 
-    <!-- Results Container -->
+    <!-- Results Container (Shown only after files are uploaded & category selected) -->
     <div class="results-box" id="resultsBox">
       <div id="listSection">
         <input type="text" id="searchInput" class="search-bar" placeholder="Որոնել username..." oninput="renderList()" />
         <ul class="user-list" id="userList"></ul>
       </div>
 
-      <div id="paywallSection" class="paywall" style="display: none;">
-        <h3 id="t-lock-title">🔒 Մնացած ցուցակը փակ է</h3>
-        <p id="t-lock-desc">Առաջին 3 տողը բաց են։ Մնացած ամբողջ ցուցակը տեսնելու համար վճարիր Telegram բոտով և մուտքագրիր ստացված IC-... կոդը։</p>
-        <div>
+      <div id="paywallSection" class="paywall">
+        <h3 id="t-lock-title">🔒 Ամբողջ ցուցակը տեսնելու համար վճարիր 1,000 դրամ</h3>
+        <p id="t-lock-desc">Առաջին 3 տողը բաց են։ Մնացած ամբողջ ցուցակը տեսնելու համար վճարիր 1,000 դրամ Telegram բոտով և մուտքագրիր ստացված IC-... կոդը։</p>
+        <div class="paywall-actions">
           <a id="tgBotLink" class="tg-pay-btn" href="https://t.me/ՔՈ_ԲՈՏԻ_USERNAME" target="_blank" rel="noopener">
-            ✈️ <span id="t-tg-pay-btn">Ստանալ կոդը Telegram-ում ↗</span>
+            ✈️ <span id="t-tg-pay-btn">Ստանալ կոդը (1,000 դրամ) ↗</span>
           </a>
+          <button type="button" class="have-code-toggle-btn" onclick="toggleCodeInput()" id="t-have-code-btn">
+            Արդեն ունեմ կոդ
+          </button>
         </div>
-        <div class="code-row">
-          <input type="text" id="accessCodeInput" class="code-input" placeholder="IC-XXXXXX" />
-          <button class="unlock-btn" onclick="verifyCode()" id="t-unlock-btn">Բացել</button>
+        <div id="codeEntryBox" class="code-entry-box">
+          <div class="code-row">
+            <input type="text" id="accessCodeInput" class="code-input" placeholder="IC-XXXXXX" />
+            <button class="unlock-btn" onclick="verifyCode()" id="t-unlock-btn">Բացել</button>
+          </div>
         </div>
         <div class="error-msg" id="codeError"></div>
       </div>
@@ -741,6 +719,7 @@
       notback: []
     };
 
+    let hasUploadedFiles = false;
     let activeCategory = null;
     let isUnlocked = false;
     let currentLang = "hy";
@@ -760,17 +739,14 @@
         s7: "Followers + JSON",
         uploadBtn: "Ընտրել ZIP կամ JSON ֆայլը",
         uploadHint: "Ամեն ինչ մշակվում է միայն քո սարքում",
-        alreadyLabel: "Արդեն ունե՞ս IC-... մուտքի կոդ",
-        alreadyStatusPreview: "Սկզբում բաց են առաջին 3 տողերը, մնացածը փակ է",
-        alreadyStatusUnlocked: "Ամբողջ ցուցակը բացված է",
-        alreadyBtn: "Մուտքագրել կոդը",
         following: "Հետևում ես",
         followers: "Հետևորդներ",
         mutuals: "Փոխադարձ",
         notback: "Չեն հետևում",
-        lockTitle: "🔒 Մնացած ցուցակը փակ է",
-        lockDesc: "Առաջին 3 տողը բաց են։ Մնացած ամբողջ ցուցակը տեսնելու համար վճարիր Telegram բոտով և մուտքագրիր ստացված IC-... կոդը։",
-        tgPayBtn: "Ստանալ կոդը Telegram-ում ↗",
+        lockTitle: "🔒 Ամբողջ ցուցակը տեսնելու համար վճարիր 1,000 դրամ",
+        lockDesc: "Առաջին 3 տողը բաց են։ Մնացած ամբողջ ցուցակը տեսնելու համար վճարիր 1,000 դրամ Telegram բոտով և մուտքագրիր ստացված IC-... կոդը։",
+        tgPayBtn: "Ստանալ կոդը (1,000 դրամ) ↗",
+        haveCodeBtn: "Արդեն ունեմ կոդ",
         unlockBtn: "Բացել",
         checkingBtn: "...",
         searchPlaceholder: "Որոնել username...",
@@ -793,17 +769,14 @@
         s7: "Followers + JSON",
         uploadBtn: "Select ZIP or JSON file",
         uploadHint: "Processed 100% locally on your device",
-        alreadyLabel: "Already have an IC-... access code?",
-        alreadyStatusPreview: "First 3 rows open, remaining rows dimmed until unlocked",
-        alreadyStatusUnlocked: "Full list unlocked",
-        alreadyBtn: "Enter Code",
         following: "Following",
         followers: "Followers",
         mutuals: "Mutuals",
         notback: "Not Following Back",
-        lockTitle: "🔒 Remaining List Locked",
-        lockDesc: "First 3 rows are open. Pay via Telegram bot and enter your IC-... access code to view the rest of the list.",
-        tgPayBtn: "Get Code on Telegram ↗",
+        lockTitle: "🔒 Pay 1,000 AMD to view the full list",
+        lockDesc: "First 3 rows are open. Pay 1,000 AMD via Telegram bot and enter your IC-... access code to view the rest of the list.",
+        tgPayBtn: "Get Code (1,000 AMD) ↗",
+        haveCodeBtn: "I already have a code",
         unlockBtn: "Unlock",
         checkingBtn: "...",
         searchPlaceholder: "Search username...",
@@ -826,17 +799,14 @@
         s7: "Followers + JSON",
         uploadBtn: "Выбрать ZIP или JSON файл",
         uploadHint: "Обрабатывается только на вашем устройстве",
-        alreadyLabel: "Уже есть код доступа IC-...?",
-        alreadyStatusPreview: "Открыты первые 3 строки, остальные затемнены до оплаты",
-        alreadyStatusUnlocked: "Весь список открыт",
-        alreadyBtn: "Ввести код",
         following: "Подписки",
         followers: "Подписчики",
         mutuals: "Взаимные",
         notback: "Не подписаны",
-        lockTitle: "🔒 Остальной список закрыт",
-        lockDesc: "Первые 3 строки открыты. Оплатите через Telegram-бот и введите код IC-..., чтобы открыть весь список.",
-        tgPayBtn: "Получить код в Telegram ↗",
+        lockTitle: "🔒 Оплатите 1,000 AMD, чтобы открыть весь список",
+        lockDesc: "Первые 3 строки открыты. Оплатите 1,000 AMD через Telegram-бот и введите код IC-..., чтобы открыть весь список.",
+        tgPayBtn: "Получить код (1,000 AMD) ↗",
+        haveCodeBtn: "У меня уже есть код",
         unlockBtn: "Открыть",
         checkingBtn: "...",
         searchPlaceholder: "Поиск username...",
@@ -848,13 +818,6 @@
         stepWord: "Шаг"
       }
     };
-
-    function updateAlreadyCodeStatus() {
-      const t = i18n[currentLang];
-      document.getElementById("t-already-status").textContent = isUnlocked
-        ? t.alreadyStatusUnlocked
-        : t.alreadyStatusPreview;
-    }
 
     function setLang(lang, btnEl) {
       currentLang = lang;
@@ -872,8 +835,6 @@
       document.getElementById("t-s7").textContent = t.s7;
       document.getElementById("t-upload-btn").textContent = t.uploadBtn;
       document.getElementById("t-upload-hint").textContent = t.uploadHint;
-      document.getElementById("t-already-label").textContent = t.alreadyLabel;
-      document.getElementById("t-already-btn").textContent = t.alreadyBtn;
       document.getElementById("t-following").textContent = t.following;
       document.getElementById("t-followers").textContent = t.followers;
       document.getElementById("t-mutuals").textContent = t.mutuals;
@@ -881,10 +842,10 @@
       document.getElementById("t-lock-title").textContent = t.lockTitle;
       document.getElementById("t-lock-desc").textContent = t.lockDesc;
       document.getElementById("t-tg-pay-btn").textContent = t.tgPayBtn;
+      document.getElementById("t-have-code-btn").textContent = t.haveCodeBtn;
       document.getElementById("t-unlock-btn").textContent = t.unlockBtn;
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
       document.getElementById("t-modal-hint").textContent = t.modalHint;
-      updateAlreadyCodeStatus();
       if (document.getElementById("imgModal").classList.contains("open")) {
         renderModalStep();
       }
@@ -930,9 +891,9 @@
       const diffX = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(diffX) > 45) {
         if (diffX < 0) {
-          changeStep(1); // swipe left -> next step
+          changeStep(1);
         } else {
-          changeStep(-1); // swipe right -> previous step
+          changeStep(-1);
         }
       }
     }, { passive: true });
@@ -945,15 +906,12 @@
       else if (e.key === "Escape") closeModal();
     });
 
-    function focusCodeSection() {
-      const targetCat = activeCategory || "notback";
-      selectCategory(targetCat);
-      const paywall = document.getElementById("paywallSection");
-      paywall.style.display = "block";
-      paywall.scrollIntoView({ behavior: "smooth", block: "center" });
+    function toggleCodeInput() {
+      const box = document.getElementById("codeEntryBox");
+      box.classList.add("open");
       setTimeout(() => {
         document.getElementById("accessCodeInput").focus();
-      }, 200);
+      }, 150);
     }
 
     function extractUsernames(jsonObj) {
@@ -1021,6 +979,7 @@
       const notback = following.filter(u => !followersSet.has(u));
 
       dataStore = { following, followers, mutuals, notback };
+      hasUploadedFiles = true;
 
       document.getElementById("count-following").textContent = following.length;
       document.getElementById("count-followers").textContent = followers.length;
@@ -1031,6 +990,8 @@
     });
 
     function selectCategory(cat) {
+      if (!hasUploadedFiles) return;
+
       activeCategory = cat;
       document.querySelectorAll(".stat-card").forEach(c => c.classList.remove("active"));
       document.getElementById("card-" + cat).classList.add("active");
@@ -1039,11 +1000,13 @@
       resultsBox.classList.add("visible");
 
       const paywall = document.getElementById("paywallSection");
-      const listSection = document.getElementById("listSection");
-      listSection.style.display = "block";
-
       const hasMoreThanPreview = (dataStore[cat] || []).length > FREE_PREVIEW_LIMIT;
-      paywall.style.display = (!isUnlocked && hasMoreThanPreview) ? "block" : "none";
+
+      if (!isUnlocked && hasMoreThanPreview) {
+        paywall.classList.add("visible");
+      } else {
+        paywall.classList.remove("visible");
+      }
 
       renderList();
     }
@@ -1104,7 +1067,6 @@
 
         if (res.ok && data.valid) {
           isUnlocked = true;
-          updateAlreadyCodeStatus();
           selectCategory(activeCategory || "notback");
         } else {
           errorEl.textContent = data.error || t.invalidCode;
