@@ -16,6 +16,7 @@
       --ig-purple: #833ab4;
       --ig-orange: #f77737;
       --ig-dim: rgba(225, 48, 108, 0.14);
+      --tg-blue: #24a1de;
       --danger: #ff3b5c;
       --text: #fafafa;
       --muted: #a89fb8;
@@ -186,7 +187,7 @@
       padding: 22px 16px;
       text-align: center;
       cursor: pointer;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       transition: background 0.2s, border-color 0.2s;
     }
 
@@ -214,6 +215,50 @@
 
     input[type="file"] {
       display: none;
+    }
+
+    /* Already Have Code Bar */
+    .already-code-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .already-code-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .already-code-status {
+      font-size: 0.78rem;
+      color: var(--ig-pink);
+      font-weight: 600;
+    }
+
+    .already-code-btn {
+      background: var(--ig-dim);
+      color: var(--ig-pink);
+      border: 1px solid var(--ig-pink);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .already-code-btn:hover {
+      background: var(--ig-gradient);
+      color: #fff;
+      border-color: transparent;
     }
 
     /* 4 Big Clickable Stat Squares */
@@ -334,6 +379,13 @@
       border-radius: 12px;
     }
 
+    .user-item.blurred {
+      filter: blur(5px);
+      opacity: 0.35;
+      pointer-events: none;
+      user-select: none;
+    }
+
     .username {
       font-weight: 600;
       font-size: 0.92rem;
@@ -353,7 +405,9 @@
     /* Paywall Box */
     .paywall {
       text-align: center;
-      padding: 20px 12px;
+      padding: 18px 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
     .paywall h3 {
@@ -367,6 +421,28 @@
       font-size: 0.86rem;
       margin-bottom: 14px;
       line-height: 1.45;
+    }
+
+    .tg-pay-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2aabee 0%, #229ed9 100%);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(36, 161, 222, 0.35);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .tg-pay-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
     }
 
     .code-row {
@@ -417,27 +493,97 @@
       min-height: 18px;
     }
 
-    /* Image Lightbox Modal */
+    /* Image Lightbox Modal with Touch Swipe & Keyboard Support */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(8, 6, 12, 0.9);
+      background: rgba(8, 6, 12, 0.94);
       z-index: 999;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       padding: 16px;
+      touch-action: pan-y;
     }
 
     .modal.open {
       display: flex;
     }
 
+    .modal-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 480px;
+      user-select: none;
+    }
+
     .modal img {
       max-width: 100%;
-      max-height: 88vh;
+      max-height: 78vh;
       border-radius: 14px;
       border: 2px solid var(--ig-pink);
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .modal-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: rgba(22, 19, 29, 0.9);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .modal-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(22, 19, 29, 0.85);
+      color: var(--text);
+      border: 1px solid var(--ig-pink);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 1001;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-nav.prev {
+      left: 12px;
+    }
+
+    .modal-nav.next {
+      right: 12px;
+    }
+
+    .modal-footer {
+      margin-top: 12px;
+      text-align: center;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    .modal-hint {
+      margin-top: 4px;
+      font-size: 0.75rem;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -459,37 +605,37 @@
         <a class="ig-link" href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noopener" id="t-ig-link">Բացել Instagram ↗</a>
       </div>
       <div class="steps-scroll">
-        <div class="step-card" onclick="openModal('step1.jpg')">
+        <div class="step-card" onclick="openModal(0)">
           <span class="step-badge">1</span>
           <img src="step1.jpg" alt="Step 1" />
           <div class="step-caption" id="t-s1">Accounts Center</div>
         </div>
-        <div class="step-card" onclick="openModal('step2.jpg')">
+        <div class="step-card" onclick="openModal(1)">
           <span class="step-badge">2</span>
           <img src="step2.jpg" alt="Step 2" />
           <div class="step-caption" id="t-s2">Your information</div>
         </div>
-        <div class="step-card" onclick="openModal('step3.jpg')">
+        <div class="step-card" onclick="openModal(2)">
           <span class="step-badge">3</span>
           <img src="step3.jpg" alt="Step 3" />
           <div class="step-caption" id="t-s3">Export your info</div>
         </div>
-        <div class="step-card" onclick="openModal('step4.jpg')">
+        <div class="step-card" onclick="openModal(3)">
           <span class="step-badge">4</span>
           <img src="step4.jpg" alt="Step 4" />
           <div class="step-caption" id="t-s4">Create export</div>
         </div>
-        <div class="step-card" onclick="openModal('step5.jpg')">
+        <div class="step-card" onclick="openModal(4)">
           <span class="step-badge">5</span>
           <img src="step5.jpg" alt="Step 5" />
           <div class="step-caption" id="t-s5">Ընտրիր Instagram</div>
         </div>
-        <div class="step-card" onclick="openModal('step6.jpg')">
+        <div class="step-card" onclick="openModal(5)">
           <span class="step-badge">6</span>
           <img src="step6.jpg" alt="Step 6" />
           <div class="step-caption" id="t-s6">Export to device</div>
         </div>
-        <div class="step-card" onclick="openModal('step7.jpg')">
+        <div class="step-card" onclick="openModal(6)">
           <span class="step-badge">7</span>
           <img src="step7.jpg" alt="Step 7" />
           <div class="step-caption" id="t-s7">Followers + JSON</div>
@@ -503,6 +649,15 @@
       <div class="upload-hint" id="t-upload-hint">Ամեն ինչ մշակվում է միայն քո սարքում</div>
       <input type="file" id="fileInput" accept=".zip,.json,application/zip,application/json" multiple />
     </label>
+
+    <!-- Already Have Code Section -->
+    <div class="already-code-box">
+      <div>
+        <div class="already-code-label" id="t-already-label">Արդեն ունե՞ս IC-... մուտքի կոդ</div>
+        <div class="already-code-status" id="t-already-status">Սկզբում բաց են առաջին 3 տողերը, մնացածը փակ է</div>
+      </div>
+      <button class="already-code-btn" type="button" onclick="focusCodeSection()" id="t-already-btn">Մուտքագրել կոդը</button>
+    </div>
 
     <!-- 4 Big Clickable Squares -->
     <div class="stats-grid">
@@ -526,30 +681,58 @@
 
     <!-- Results Container -->
     <div class="results-box" id="resultsBox">
+      <div id="listSection">
+        <input type="text" id="searchInput" class="search-bar" placeholder="Որոնել username..." oninput="renderList()" />
+        <ul class="user-list" id="userList"></ul>
+      </div>
+
       <div id="paywallSection" class="paywall" style="display: none;">
-        <h3 id="t-lock-title">🔒 Ցուցակը փակ է</h3>
-        <p id="t-lock-desc">Մուտքագրիր 1,000 AMD կոդը (Idram / Telcell)՝ չհետևողների ամբողջ ցանկը տեսնելու համար։</p>
+        <h3 id="t-lock-title">🔒 Մնացած ցուցակը փակ է</h3>
+        <p id="t-lock-desc">Առաջին 3 տողը բաց են։ Մնացած ամբողջ ցուցակը տեսնելու համար վճարիր Telegram բոտով և մուտքագրիր ստացված IC-... կոդը։</p>
+        <div>
+          <a id="tgBotLink" class="tg-pay-btn" href="https://t.me/ՔՈ_ԲՈՏԻ_USERNAME" target="_blank" rel="noopener">
+            ✈️ <span id="t-tg-pay-btn">Ստանալ կոդը Telegram-ում ↗</span>
+          </a>
+        </div>
         <div class="code-row">
           <input type="text" id="accessCodeInput" class="code-input" placeholder="IC-XXXXXX" />
           <button class="unlock-btn" onclick="verifyCode()" id="t-unlock-btn">Բացել</button>
         </div>
         <div class="error-msg" id="codeError"></div>
       </div>
-
-      <div id="listSection">
-        <input type="text" id="searchInput" class="search-bar" placeholder="Որոնել username..." oninput="renderList()" />
-        <ul class="user-list" id="userList"></ul>
-      </div>
     </div>
   </div>
 
-  <!-- Lightbox Modal -->
-  <div class="modal" id="imgModal" onclick="this.classList.remove('open')">
-    <img id="modalImg" src="" alt="Step Preview" />
+  <!-- Lightbox Modal with Swipe & Arrow Keys -->
+  <div class="modal" id="imgModal" onclick="handleModalBackdropClick(event)">
+    <button class="modal-close" type="button" onclick="closeModal()" aria-label="Close">✕</button>
+    <button class="modal-nav prev" type="button" onclick="changeStep(-1)" aria-label="Previous">‹</button>
+    <div class="modal-stage" id="modalStage">
+      <img id="modalImg" src="" alt="Step Preview" />
+    </div>
+    <button class="modal-nav next" type="button" onclick="changeStep(1)" aria-label="Next">›</button>
+    <div class="modal-footer">
+      <div id="modalCaption"></div>
+      <div class="modal-hint" id="t-modal-hint">Սահեցրու ձեռքով կամ օգտագործիր ← / → ստեղները</div>
+    </div>
   </div>
 
   <script>
     const VERIFY_URL = "https://instacheck-api.lianasmonyan5-1f8.workers.dev/verify";
+    const BOT_URL = "https://t.me/ՔՈ_ԲՈՏԻ_USERNAME";
+    const FREE_PREVIEW_LIMIT = 3;
+
+    const GUIDE_STEPS = [
+      { src: "step1.jpg", key: "s1" },
+      { src: "step2.jpg", key: "s2" },
+      { src: "step3.jpg", key: "s3" },
+      { src: "step4.jpg", key: "s4" },
+      { src: "step5.jpg", key: "s5" },
+      { src: "step6.jpg", key: "s6" },
+      { src: "step7.jpg", key: "s7" }
+    ];
+
+    document.getElementById("tgBotLink").href = BOT_URL;
 
     let dataStore = {
       following: [],
@@ -561,6 +744,8 @@
     let activeCategory = null;
     let isUnlocked = false;
     let currentLang = "hy";
+    let currentStepIndex = 0;
+    let touchStartX = 0;
 
     const i18n = {
       hy: {
@@ -575,19 +760,26 @@
         s7: "Followers + JSON",
         uploadBtn: "Ընտրել ZIP կամ JSON ֆայլը",
         uploadHint: "Ամեն ինչ մշակվում է միայն քո սարքում",
+        alreadyLabel: "Արդեն ունե՞ս IC-... մուտքի կոդ",
+        alreadyStatusPreview: "Սկզբում բաց են առաջին 3 տողերը, մնացածը փակ է",
+        alreadyStatusUnlocked: "Ամբողջ ցուցակը բացված է",
+        alreadyBtn: "Մուտքագրել կոդը",
         following: "Հետևում ես",
         followers: "Հետևորդներ",
         mutuals: "Փոխադարձ",
         notback: "Չեն հետևում",
-        lockTitle: "🔒 Ցուցակը փակ է",
-        lockDesc: "Մուտքագրիր 1,000 AMD կոդը (Idram / Telcell)՝ չհետևողների ամբողջ ցանկը տեսնելու համար։",
+        lockTitle: "🔒 Մնացած ցուցակը փակ է",
+        lockDesc: "Առաջին 3 տողը բաց են։ Մնացած ամբողջ ցուցակը տեսնելու համար վճարիր Telegram բոտով և մուտքագրիր ստացված IC-... կոդը։",
+        tgPayBtn: "Ստանալ կոդը Telegram-ում ↗",
         unlockBtn: "Բացել",
         checkingBtn: "...",
         searchPlaceholder: "Որոնել username...",
         openBtn: "Բացել",
         invalidCode: "Սխալ կամ արդեն օգտագործված կոդ",
         emptyCode: "Մուտքագրիր կոդը",
-        networkError: "Կապի սխալ սերվերի հետ"
+        networkError: "Կապի սխալ սերվերի հետ",
+        modalHint: "Սահեցրու ձեռքով կամ օգտագործիր ← / → ստեղները",
+        stepWord: "Քայլ"
       },
       en: {
         guideTitle: "How to download file (7 steps)",
@@ -601,19 +793,26 @@
         s7: "Followers + JSON",
         uploadBtn: "Select ZIP or JSON file",
         uploadHint: "Processed 100% locally on your device",
+        alreadyLabel: "Already have an IC-... access code?",
+        alreadyStatusPreview: "First 3 rows open, remaining rows dimmed until unlocked",
+        alreadyStatusUnlocked: "Full list unlocked",
+        alreadyBtn: "Enter Code",
         following: "Following",
         followers: "Followers",
         mutuals: "Mutuals",
         notback: "Not Following Back",
-        lockTitle: "🔒 List Locked",
-        lockDesc: "Enter your 1,000 AMD access code (Idram / Telcell) to view everyone not following you back.",
+        lockTitle: "🔒 Remaining List Locked",
+        lockDesc: "First 3 rows are open. Pay via Telegram bot and enter your IC-... access code to view the rest of the list.",
+        tgPayBtn: "Get Code on Telegram ↗",
         unlockBtn: "Unlock",
         checkingBtn: "...",
         searchPlaceholder: "Search username...",
         openBtn: "Profile",
         invalidCode: "Invalid or already used code",
         emptyCode: "Enter your access code",
-        networkError: "Server connection error"
+        networkError: "Server connection error",
+        modalHint: "Swipe on touch screen or use ← / → arrow keys",
+        stepWord: "Step"
       },
       ru: {
         guideTitle: "Как скачать файл (7 шагов)",
@@ -627,21 +826,35 @@
         s7: "Followers + JSON",
         uploadBtn: "Выбрать ZIP или JSON файл",
         uploadHint: "Обрабатывается только на вашем устройстве",
+        alreadyLabel: "Уже есть код доступа IC-...?",
+        alreadyStatusPreview: "Открыты первые 3 строки, остальные затемнены до оплаты",
+        alreadyStatusUnlocked: "Весь список открыт",
+        alreadyBtn: "Ввести код",
         following: "Подписки",
         followers: "Подписчики",
         mutuals: "Взаимные",
         notback: "Не подписаны",
-        lockTitle: "🔒 Список закрыт",
-        lockDesc: "Введите код доступа за 1,000 AMD (Idram / Telcell), чтобы открыть список невзаимных.",
+        lockTitle: "🔒 Остальной список закрыт",
+        lockDesc: "Первые 3 строки открыты. Оплатите через Telegram-бот и введите код IC-..., чтобы открыть весь список.",
+        tgPayBtn: "Получить код в Telegram ↗",
         unlockBtn: "Открыть",
         checkingBtn: "...",
         searchPlaceholder: "Поиск username...",
         openBtn: "Профиль",
         invalidCode: "Неверный или уже использованный код",
         emptyCode: "Введите код доступа",
-        networkError: "Ошибка подключения к серверу"
+        networkError: "Ошибка подключения к серверу",
+        modalHint: "Свайпайте пальцем или используйте клавиши ← / →",
+        stepWord: "Шаг"
       }
     };
+
+    function updateAlreadyCodeStatus() {
+      const t = i18n[currentLang];
+      document.getElementById("t-already-status").textContent = isUnlocked
+        ? t.alreadyStatusUnlocked
+        : t.alreadyStatusPreview;
+    }
 
     function setLang(lang, btnEl) {
       currentLang = lang;
@@ -659,20 +872,88 @@
       document.getElementById("t-s7").textContent = t.s7;
       document.getElementById("t-upload-btn").textContent = t.uploadBtn;
       document.getElementById("t-upload-hint").textContent = t.uploadHint;
+      document.getElementById("t-already-label").textContent = t.alreadyLabel;
+      document.getElementById("t-already-btn").textContent = t.alreadyBtn;
       document.getElementById("t-following").textContent = t.following;
       document.getElementById("t-followers").textContent = t.followers;
       document.getElementById("t-mutuals").textContent = t.mutuals;
       document.getElementById("t-notback").textContent = t.notback;
       document.getElementById("t-lock-title").textContent = t.lockTitle;
       document.getElementById("t-lock-desc").textContent = t.lockDesc;
+      document.getElementById("t-tg-pay-btn").textContent = t.tgPayBtn;
       document.getElementById("t-unlock-btn").textContent = t.unlockBtn;
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("t-modal-hint").textContent = t.modalHint;
+      updateAlreadyCodeStatus();
+      if (document.getElementById("imgModal").classList.contains("open")) {
+        renderModalStep();
+      }
       if (activeCategory) renderList();
     }
 
-    function openModal(src) {
-      document.getElementById("modalImg").src = src;
+    function renderModalStep() {
+      const step = GUIDE_STEPS[currentStepIndex];
+      const t = i18n[currentLang];
+      document.getElementById("modalImg").src = step.src;
+      document.getElementById("modalCaption").textContent =
+        `${t.stepWord} ${currentStepIndex + 1} / ${GUIDE_STEPS.length} — ${t[step.key]}`;
+    }
+
+    function openModal(index) {
+      currentStepIndex = index;
+      renderModalStep();
       document.getElementById("imgModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("imgModal").classList.remove("open");
+    }
+
+    function handleModalBackdropClick(e) {
+      if (e.target.id === "imgModal") {
+        closeModal();
+      }
+    }
+
+    function changeStep(delta) {
+      currentStepIndex = (currentStepIndex + delta + GUIDE_STEPS.length) % GUIDE_STEPS.length;
+      renderModalStep();
+    }
+
+    // Touch swipe for mobile
+    const modalEl = document.getElementById("imgModal");
+    modalEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    modalEl.addEventListener("touchend", (e) => {
+      const diffX = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diffX) > 45) {
+        if (diffX < 0) {
+          changeStep(1); // swipe left -> next step
+        } else {
+          changeStep(-1); // swipe right -> previous step
+        }
+      }
+    }, { passive: true });
+
+    // Keyboard navigation for desktop
+    document.addEventListener("keydown", (e) => {
+      if (!modalEl.classList.contains("open")) return;
+      if (e.key === "ArrowRight") changeStep(1);
+      else if (e.key === "ArrowLeft") changeStep(-1);
+      else if (e.key === "Escape") closeModal();
+    });
+
+    function focusCodeSection() {
+      const targetCat = activeCategory || "notback";
+      selectCategory(targetCat);
+      const paywall = document.getElementById("paywallSection");
+      paywall.style.display = "block";
+      paywall.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => {
+        document.getElementById("accessCodeInput").focus();
+      }, 200);
     }
 
     function extractUsernames(jsonObj) {
@@ -759,15 +1040,12 @@
 
       const paywall = document.getElementById("paywallSection");
       const listSection = document.getElementById("listSection");
+      listSection.style.display = "block";
 
-      if (cat === "notback" && !isUnlocked && dataStore.notback.length > 0) {
-        paywall.style.display = "block";
-        listSection.style.display = "none";
-      } else {
-        paywall.style.display = "none";
-        listSection.style.display = "block";
-        renderList();
-      }
+      const hasMoreThanPreview = (dataStore[cat] || []).length > FREE_PREVIEW_LIMIT;
+      paywall.style.display = (!isUnlocked && hasMoreThanPreview) ? "block" : "none";
+
+      renderList();
     }
 
     function renderList() {
@@ -779,13 +1057,22 @@
       const items = (dataStore[activeCategory] || []).filter(u => u.includes(query));
       const btnText = i18n[currentLang].openBtn;
 
-      items.forEach(username => {
+      items.forEach((username, index) => {
+        const shouldBlur = !isUnlocked && index >= FREE_PREVIEW_LIMIT;
         const li = document.createElement("li");
-        li.className = "user-item";
-        li.innerHTML = `
-          <span class="username">@${username}</span>
-          <a class="open-btn" href="https://instagram.com/${username}" target="_blank" rel="noopener">${btnText} ↗</a>
-        `;
+        li.className = shouldBlur ? "user-item blurred" : "user-item";
+
+        if (shouldBlur) {
+          li.innerHTML = `
+            <span class="username">@hidden_user_${index + 1}</span>
+            <span class="open-btn">${btnText} ↗</span>
+          `;
+        } else {
+          li.innerHTML = `
+            <span class="username">@${username}</span>
+            <a class="open-btn" href="https://instagram.com/${username}" target="_blank" rel="noopener">${btnText} ↗</a>
+          `;
+        }
         listEl.appendChild(li);
       });
     }
@@ -817,7 +1104,8 @@
 
         if (res.ok && data.valid) {
           isUnlocked = true;
-          selectCategory("notback");
+          updateAlreadyCodeStatus();
+          selectCategory(activeCategory || "notback");
         } else {
           errorEl.textContent = data.error || t.invalidCode;
         }
