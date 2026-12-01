@@ -18,6 +18,7 @@
       --ig-dim: rgba(225, 48, 108, 0.14);
       --tg-blue: #24a1de;
       --danger: #ff3b5c;
+      --ok: #2ecc71;
       --text: #fafafa;
       --muted: #a89fb8;
     }
@@ -213,6 +214,22 @@
       color: var(--muted);
     }
 
+    .upload-status {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 18px;
+      color: var(--ig-pink);
+    }
+
+    .upload-status.error {
+      color: var(--danger);
+    }
+
+    .upload-status.ok {
+      color: var(--ok);
+    }
+
     input[type="file"] {
       display: none;
     }
@@ -300,6 +317,17 @@
       display: block;
     }
 
+    .list-summary {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: #100d16;
+      border-radius: 10px;
+      border: 1px solid #241d30;
+    }
+
     .search-bar {
       width: 100%;
       background: #100d16;
@@ -329,6 +357,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       background: #100d16;
       border: 1px solid #241d30;
       padding: 10px 14px;
@@ -346,6 +375,30 @@
       font-weight: 600;
       font-size: 0.92rem;
       color: var(--text);
+      word-break: break-word;
+    }
+
+    .user-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--ig-pink);
+      color: var(--ig-pink);
     }
 
     .open-btn {
@@ -629,6 +682,7 @@
     <label class="upload-zone" for="fileInput">
       <div class="upload-btn" id="t-upload-btn">Ընտրել ZIP կամ JSON ֆայլը</div>
       <div class="upload-hint" id="t-upload-hint">Ամեն ինչ մշակվում է միայն քո սարքում</div>
+      <div class="upload-status" id="uploadStatus"></div>
       <input type="file" id="fileInput" accept=".zip,.json,application/zip,application/json" multiple />
     </label>
 
@@ -655,6 +709,7 @@
     <!-- Results Container (Shown only after files are uploaded & category selected) -->
     <div class="results-box" id="resultsBox">
       <div id="listSection">
+        <div class="list-summary" id="listSummary"></div>
         <input type="text" id="searchInput" class="search-bar" placeholder="Որոնել username..." oninput="renderList()" />
         <ul class="user-list" id="userList"></ul>
       </div>
@@ -739,10 +794,18 @@
         s7: "Followers + JSON",
         uploadBtn: "Ընտրել ZIP կամ JSON ֆայլը",
         uploadHint: "Ամեն ինչ մշակվում է միայն քո սարքում",
+        processing: "Մշակվում է...",
+        missingData: "Ֆայլում followers կամ following տվյալներ չգտնվեցին։ Ստուգիր, որ ընտրել ես Instagram-ի JSON արտահանման ZIP/JSON ֆայլը։",
+        invalidFile: "Չհաջողվեց կարդալ ֆայլը։ Համոզվիր, որ այն վավեր ZIP կամ JSON է։",
+        loadedOk: (fl, fg) => `Պատրաստ է՝ ${fg} հետևվող, ${fl} հետևորդ`,
         following: "Հետևում ես",
         followers: "Հետևորդներ",
         mutuals: "Փոխադարձ",
         notback: "Չեն հետևում",
+        summaryPartial: (shown, total, locked) => `Ցուցադրված է ${shown}-ը՝ ${total}-ից (${locked}-ը փակ է)`,
+        summaryAll: (total) => `Ցուցադրված է բոլորը՝ ${total}`,
+        copyBtn: "Պատճենել",
+        copiedBtn: "Պատճենված է",
         lockTitle: "🔒 Ամբողջ ցուցակը տեսնելու համար վճարիր 1,000 դրամ",
         lockDesc: "Առաջին 3 տողը բաց են։ Մնացած ամբողջ ցուցակը տեսնելու համար վճարիր 1,000 դրամ Telegram բոտով և մուտքագրիր ստացված IC-... կոդը։",
         tgPayBtn: "Ստանալ կոդը (1,000 դրամ) ↗",
@@ -769,10 +832,18 @@
         s7: "Followers + JSON",
         uploadBtn: "Select ZIP or JSON file",
         uploadHint: "Processed 100% locally on your device",
+        processing: "Processing...",
+        missingData: "No followers or following data found. Make sure you selected your Instagram JSON export ZIP/JSON file.",
+        invalidFile: "Could not read file. Make sure it is a valid ZIP or JSON file.",
+        loadedOk: (fl, fg) => `Ready: ${fg} following, ${fl} followers`,
         following: "Following",
         followers: "Followers",
         mutuals: "Mutuals",
         notback: "Not Following Back",
+        summaryPartial: (shown, total, locked) => `Showing ${shown} of ${total} (${locked} locked)`,
+        summaryAll: (total) => `Showing all ${total}`,
+        copyBtn: "Copy",
+        copiedBtn: "Copied",
         lockTitle: "🔒 Pay 1,000 AMD to view the full list",
         lockDesc: "First 3 rows are open. Pay 1,000 AMD via Telegram bot and enter your IC-... access code to view the rest of the list.",
         tgPayBtn: "Get Code (1,000 AMD) ↗",
@@ -799,10 +870,18 @@
         s7: "Followers + JSON",
         uploadBtn: "Выбрать ZIP или JSON файл",
         uploadHint: "Обрабатывается только на вашем устройстве",
+        processing: "Обработка...",
+        missingData: "Данные followers или following не найдены. Убедитесь, что выбран JSON-экспорт Instagram (ZIP/JSON).",
+        invalidFile: "Не удалось прочитать файл. Проверьте, что это корректный ZIP или JSON.",
+        loadedOk: (fl, fg) => `Готово: ${fg} подписок, ${fl} подписчиков`,
         following: "Подписки",
         followers: "Подписчики",
         mutuals: "Взаимные",
         notback: "Не подписаны",
+        summaryPartial: (shown, total, locked) => `Показано ${shown} из ${total} (${locked} закрыто)`,
+        summaryAll: (total) => `Показаны все ${total}`,
+        copyBtn: "Копировать",
+        copiedBtn: "Скопировано",
         lockTitle: "🔒 Оплатите 1,000 AMD, чтобы открыть весь список",
         lockDesc: "Первые 3 строки открыты. Оплатите 1,000 AMD через Telegram-бот и введите код IC-..., чтобы открыть весь список.",
         tgPayBtn: "Получить код (1,000 AMD) ↗",
@@ -818,6 +897,12 @@
         stepWord: "Шаг"
       }
     };
+
+    function setUploadStatus(text, stateClass) {
+      const el = document.getElementById("uploadStatus");
+      el.textContent = text || "";
+      el.className = "upload-status" + (stateClass ? " " + stateClass : "");
+    }
 
     function setLang(lang, btnEl) {
       currentLang = lang;
@@ -846,6 +931,9 @@
       document.getElementById("t-unlock-btn").textContent = t.unlockBtn;
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
       document.getElementById("t-modal-hint").textContent = t.modalHint;
+      if (hasUploadedFiles) {
+        setUploadStatus(t.loadedOk(dataStore.followers.length, dataStore.following.length), "ok");
+      }
       if (document.getElementById("imgModal").classList.contains("open")) {
         renderModalStep();
       }
@@ -910,9 +998,28 @@
       const box = document.getElementById("codeEntryBox");
       box.classList.add("open");
       setTimeout(() => {
-        document.getElementById("accessCodeInput").focus();
+        const input = document.getElementById("accessCodeInput");
+        input.focus();
       }, 150);
     }
+
+    function cleanCodeInputValue(raw) {
+      return (raw || "").replace(/[^a-zA-Z0-9-]/g, "").trim().toUpperCase();
+    }
+
+    document.getElementById("accessCodeInput").addEventListener("input", (e) => {
+      const cleaned = cleanCodeInputValue(e.target.value);
+      if (e.target.value !== cleaned) {
+        e.target.value = cleaned;
+      }
+    });
+
+    document.getElementById("accessCodeInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        verifyCode();
+      }
+    });
 
     function extractUsernames(jsonObj) {
       const users = new Set();
@@ -940,53 +1047,73 @@
       const files = Array.from(e.target.files);
       if (!files.length) return;
 
+      const t = i18n[currentLang];
+      setUploadStatus(t.processing, "");
+
       let followersSet = new Set();
       let followingSet = new Set();
+      let foundAnyTargetFile = false;
 
-      for (const file of files) {
-        if (file.name.endsWith(".zip")) {
-          const zip = await JSZip.loadAsync(file);
-          for (const [path, entry] of Object.entries(zip.files)) {
-            if (entry.dir || !path.endsWith(".json")) continue;
-            const lower = path.toLowerCase();
-            if (lower.includes("follower") || lower.includes("following")) {
-              const text = await entry.async("string");
-              const parsed = JSON.parse(text);
-              const names = extractUsernames(parsed);
-              if (lower.includes("following")) {
-                names.forEach(u => followingSet.add(u));
-              } else if (lower.includes("follower")) {
-                names.forEach(u => followersSet.add(u));
+      try {
+        for (const file of files) {
+          const lowerName = file.name.toLowerCase();
+          if (lowerName.endsWith(".zip")) {
+            const zip = await JSZip.loadAsync(file);
+            for (const [path, entry] of Object.entries(zip.files)) {
+              if (entry.dir || !path.toLowerCase().endsWith(".json")) continue;
+              const lower = path.toLowerCase();
+              if (lower.includes("follower") || lower.includes("following")) {
+                foundAnyTargetFile = true;
+                const text = await entry.async("string");
+                const parsed = JSON.parse(text);
+                const names = extractUsernames(parsed);
+                if (lower.includes("following")) {
+                  names.forEach(u => followingSet.add(u));
+                } else if (lower.includes("follower")) {
+                  names.forEach(u => followersSet.add(u));
+                }
               }
             }
-          }
-        } else if (file.name.endsWith(".json")) {
-          const text = await file.text();
-          const parsed = JSON.parse(text);
-          const names = extractUsernames(parsed);
-          const lower = file.name.toLowerCase();
-          if (lower.includes("following")) {
-            names.forEach(u => followingSet.add(u));
-          } else {
-            names.forEach(u => followersSet.add(u));
+          } else if (lowerName.endsWith(".json")) {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+            const names = extractUsernames(parsed);
+            if (lowerName.includes("following")) {
+              foundAnyTargetFile = true;
+              names.forEach(u => followingSet.add(u));
+            } else if (lowerName.includes("follower")) {
+              foundAnyTargetFile = true;
+              names.forEach(u => followersSet.add(u));
+            } else if (names.length > 0) {
+              foundAnyTargetFile = true;
+              names.forEach(u => followersSet.add(u));
+            }
           }
         }
+
+        if (!foundAnyTargetFile || (followersSet.size === 0 && followingSet.size === 0)) {
+          setUploadStatus(t.missingData, "error");
+          return;
+        }
+
+        const following = Array.from(followingSet).sort();
+        const followers = Array.from(followersSet).sort();
+        const mutuals = following.filter(u => followersSet.has(u));
+        const notback = following.filter(u => !followersSet.has(u));
+
+        dataStore = { following, followers, mutuals, notback };
+        hasUploadedFiles = true;
+
+        document.getElementById("count-following").textContent = following.length;
+        document.getElementById("count-followers").textContent = followers.length;
+        document.getElementById("count-mutuals").textContent = mutuals.length;
+        document.getElementById("count-notback").textContent = notback.length;
+
+        setUploadStatus(t.loadedOk(followers.length, following.length), "ok");
+        selectCategory("notback");
+      } catch (err) {
+        setUploadStatus(t.invalidFile, "error");
       }
-
-      const following = Array.from(followingSet).sort();
-      const followers = Array.from(followersSet).sort();
-      const mutuals = following.filter(u => followersSet.has(u));
-      const notback = following.filter(u => !followersSet.has(u));
-
-      dataStore = { following, followers, mutuals, notback };
-      hasUploadedFiles = true;
-
-      document.getElementById("count-following").textContent = following.length;
-      document.getElementById("count-followers").textContent = followers.length;
-      document.getElementById("count-mutuals").textContent = mutuals.length;
-      document.getElementById("count-notback").textContent = notback.length;
-
-      selectCategory("notback");
     });
 
     function selectCategory(cat) {
@@ -1011,14 +1138,47 @@
       renderList();
     }
 
+    async function copyUsername(username, btnEl) {
+      const t = i18n[currentLang];
+      const handle = `@${username}`;
+      try {
+        await navigator.clipboard.writeText(handle);
+      } catch (_) {
+        const temp = document.createElement("textarea");
+        temp.value = handle;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      const prevText = btnEl.textContent;
+      btnEl.textContent = t.copiedBtn;
+      setTimeout(() => {
+        btnEl.textContent = prevText || t.copyBtn;
+      }, 1200);
+    }
+
     function renderList() {
       if (!activeCategory) return;
+      const t = i18n[currentLang];
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const listEl = document.getElementById("userList");
+      const summaryEl = document.getElementById("listSummary");
       listEl.innerHTML = "";
 
       const items = (dataStore[activeCategory] || []).filter(u => u.includes(query));
-      const btnText = i18n[currentLang].openBtn;
+      const total = items.length;
+      const lockedCount = !isUnlocked ? Math.max(0, total - FREE_PREVIEW_LIMIT) : 0;
+      const shownCount = !isUnlocked ? Math.min(total, FREE_PREVIEW_LIMIT) : total;
+
+      if (lockedCount > 0) {
+        summaryEl.textContent = t.summaryPartial(shownCount, total, lockedCount);
+      } else {
+        summaryEl.textContent = t.summaryAll(total);
+      }
+
+      const btnText = t.openBtn;
+      const copyLabel = t.copyBtn;
 
       items.forEach((username, index) => {
         const shouldBlur = !isUnlocked && index >= FREE_PREVIEW_LIMIT;
@@ -1028,13 +1188,36 @@
         if (shouldBlur) {
           li.innerHTML = `
             <span class="username">@hidden_user_${index + 1}</span>
-            <span class="open-btn">${btnText} ↗</span>
+            <span class="user-actions">
+              <span class="copy-btn">${copyLabel}</span>
+              <span class="open-btn">${btnText} ↗</span>
+            </span>
           `;
         } else {
-          li.innerHTML = `
-            <span class="username">@${username}</span>
-            <a class="open-btn" href="https://instagram.com/${username}" target="_blank" rel="noopener">${btnText} ↗</a>
-          `;
+          const span = document.createElement("span");
+          span.className = "username";
+          span.textContent = `@${username}`;
+
+          const actions = document.createElement("span");
+          actions.className = "user-actions";
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "copy-btn";
+          copyBtn.textContent = copyLabel;
+          copyBtn.onclick = () => copyUsername(username, copyBtn);
+
+          const openLink = document.createElement("a");
+          openLink.className = "open-btn";
+          openLink.href = `https://instagram.com/${username}`;
+          openLink.target = "_blank";
+          openLink.rel = "noopener";
+          openLink.textContent = `${btnText} ↗`;
+
+          actions.appendChild(copyBtn);
+          actions.appendChild(openLink);
+          li.appendChild(span);
+          li.appendChild(actions);
         }
         listEl.appendChild(li);
       });
@@ -1046,7 +1229,8 @@
       const btnEl = document.getElementById("t-unlock-btn");
       const t = i18n[currentLang];
 
-      const code = inputEl.value.trim().toUpperCase();
+      const code = cleanCodeInputValue(inputEl.value);
+      inputEl.value = code;
       errorEl.textContent = "";
 
       if (!code) {
